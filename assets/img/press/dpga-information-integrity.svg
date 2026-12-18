@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="A ballot box with a ticked ballot going in">
+<title>A ballot box with a ticked ballot going in</title>
+<defs>
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<clipPath id="s1"><path d="M16 48 H84 V88 H16 Z" transform="translate(4 4)"/></clipPath>
+</defs>
+<g filter="url(#ink)" stroke-linecap="round" stroke-linejoin="round">
+<g clip-path="url(#s1)"><path d="M0 0 L-100 100M5 0 L-95 100M10 0 L-90 100M15 0 L-85 100M20 0 L-80 100M25 0 L-75 100M30 0 L-70 100M35 0 L-65 100M40 0 L-60 100M45 0 L-55 100M50 0 L-50 100M55 0 L-45 100M60 0 L-40 100M65 0 L-35 100M70 0 L-30 100M75 0 L-25 100M80 0 L-20 100M85 0 L-15 100M90 0 L-10 100M95 0 L-5 100M100 0 L0 100M105 0 L5 100M110 0 L10 100M115 0 L15 100M120 0 L20 100M125 0 L25 100M130 0 L30 100M135 0 L35 100M140 0 L40 100M145 0 L45 100M150 0 L50 100M155 0 L55 100M160 0 L60 100M165 0 L65 100M170 0 L70 100M175 0 L75 100M180 0 L80 100M185 0 L85 100M190 0 L90 100M195 0 L95 100M200 0 L100 100M205 0 L105 100" fill="none" stroke="#111000" stroke-width="1.6"/></g>
+<g transform="translate(32 10) rotate(6 16 20)"><rect x="0" y="0" width="32" height="40" rx="1.5" fill="#ffffff" stroke="#111000" stroke-width="3.4"/>
+<rect x="6" y="8" width="8" height="8" rx="0" fill="#ba5b38" stroke="#111000" stroke-width="2.2"/>
+<path d="M7.5 12 l2 2.4 4 -5" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M18 12 H27 M6 24 H26 M6 31 H20" fill="none" stroke="#111000" stroke-width="2.2"/></g>
+<path d="M16 48 H84 V88 H16 Z" fill="#111000" stroke="#111000" stroke-width="4.2"/>
+<path d="M10 48 H90" fill="none" stroke="#111000" stroke-width="5.2"/>
+<path d="M34 48 H66" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+<path d="M50 56 L62 60 V69 Q62 78 50 83 Q38 78 38 69 V60 Z" fill="#ba5b38" stroke="#ffffff" stroke-width="2.4"/>
+<path d="M44 69 l4 4 7 -8" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+</g>
+</svg>
