@@ -5,12 +5,14 @@
 :root {
   --global-bg-color: #{$white-color};
   --global-highlight-color: #{$highlight-color};
+  --global-highlight-text: #{$terracotta-ink};
   --global-highlight-pink: #{$highlight-pink};
   --global-highlight-blend: multiply;
   --global-code-bg-color: #{$code-bg-color-light};
   --global-text-color: #{$black-color};
   --global-text-color-light: #{$grey-color};
   --global-theme-color: #{$purple-color};
+  --global-link-color: #{$terracotta-dark};
   --global-hover-color: #{$purple-color};
   --global-footer-bg-color: #{$grey-color-dark};
   --global-footer-text-color: #{$grey-color-light};
@@ -42,8 +44,10 @@ html[data-theme='dark'] {
   --global-text-color: #{$white-color};
   --global-text-color-light: #{$grey-color-light};
   --global-theme-color: #{$highlight-color-dark};
+  --global-link-color: #{$highlight-color-dark};
   --global-hover-color: #{$highlight-color-dark};
   --global-highlight-color: #{rgba($highlight-color-dark, 0.35)};
+  --global-highlight-text: #{$white-color};
   --global-highlight-pink: #{rgba($highlight-pink, 0.35)};
   --global-highlight-blend: normal;
   --global-footer-bg-color: #{$grey-color-light};

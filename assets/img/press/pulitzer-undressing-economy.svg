@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="A woman's photograph with a chain hooked through it">
+<title>A woman's photograph with a chain hooked through it</title>
+<defs>
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<clipPath id="s1"><path d="M22 14 H64 Q68 14 68 18 V72 Q68 76 64 76 H22 Q18 76 18 72 V18 Q18 14 22 14 Z" transform="translate(4 4)"/></clipPath>
+<clipPath id="c2"><rect x="22" y="18" width="42" height="54"/></clipPath>
+</defs>
+<g filter="url(#ink)" stroke-linecap="round" stroke-linejoin="round">
+<g clip-path="url(#s1)"><path d="M0 0 L-100 100M5 0 L-95 100M10 0 L-90 100M15 0 L-85 100M20 0 L-80 100M25 0 L-75 100M30 0 L-70 100M35 0 L-65 100M40 0 L-60 100M45 0 L-55 100M50 0 L-50 100M55 0 L-45 100M60 0 L-40 100M65 0 L-35 100M70 0 L-30 100M75 0 L-25 100M80 0 L-20 100M85 0 L-15 100M90 0 L-10 100M95 0 L-5 100M100 0 L0 100M105 0 L5 100M110 0 L10 100M115 0 L15 100M120 0 L20 100M125 0 L25 100M130 0 L30 100M135 0 L35 100M140 0 L40 100M145 0 L45 100M150 0 L50 100M155 0 L55 100M160 0 L60 100M165 0 L65 100M170 0 L70 100M175 0 L75 100M180 0 L80 100M185 0 L85 100M190 0 L90 100M195 0 L95 100M200 0 L100 100M205 0 L105 100" fill="none" stroke="#111000" stroke-width="1.6"/></g>
+<path d="M22 14 H64 Q68 14 68 18 V72 Q68 76 64 76 H22 Q18 76 18 72 V18 Q18 14 22 14 Z" fill="#ffffff" stroke="#111000" stroke-width="4.2"/>
+<g clip-path="url(#c2)"><g transform="translate(42 50) scale(1.05)"><g transform="scale(0.96 1.07)"><path d="M-13 -6 C-15.5 -21 13 -24 14.5 -7 C15.5 4 15 14 17 25 Q13 28 9 26 Q4 29 -1 26 Q-6 29 -10.5 26 Q-14.5 28 -16.5 25 C-14.5 15 -15 4 -13 -6 Z" fill="#111000" stroke="none"/>
+<path d="M-10 -11 C-9 -18 6 -20 11 -12 C13.5 -7 13 1 12 5 C11 11 7 16.5 2 17 C-4 17.5 -9 13 -11 7 C-12.5 1 -12.5 -6 -10 -11 Z" fill="#ffffff" stroke="#111000" stroke-width="2.1"/>
+<path d="M12.5 -5 C11 -11 6 -13.5 3 -13 C-2 -12 -7 -9 -9 -4 C-10 -1 -10.5 3 -11.5 7 L-13.2 7 C-14.6 -6 -11 -19.5 1 -19.8 C9 -19.8 14 -13 12.5 -5 Z" fill="#111000" stroke="none"/>
+<path d="M-5 -15.6 l2.4 -0.9 M4 -16.8 l2 0.6 M-9.5 -9 l0.6 -2" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.8"/>
+<path d="M-5.6 -1.4 Q-3 -5 -0.2 -2.5 M4.4 -2.5 Q7 -6 9.9 -3M4.6 -2.2 C3.6 2 8.6 5 7.6 7.6 C6.9 9.3 4.6 9.6 3.6 8.1M2 12.6 Q4.6 13.4 7.2 12.4" fill="none" stroke="#111000" stroke-width="1.55"/>
+<circle cx="-0.5" cy="-1.4" r="1.4" fill="#111000"/>
+<circle cx="9.4" cy="-1.9" r="1.4" fill="#111000"/></g></g></g>
+<g transform="translate(70 72) rotate(40)"><rect x="-7" y="-3.6" width="14" height="7.2" rx="3.6" fill="none" stroke="#ba5b38" stroke-width="3.4"/></g>
+<g transform="translate(79 81) rotate(-50)"><rect x="-7" y="-3.6" width="14" height="7.2" rx="3.6" fill="none" stroke="#111000" stroke-width="3.4"/></g>
+<g transform="translate(88 90) rotate(40)"><rect x="-7" y="-3.6" width="14" height="7.2" rx="3.6" fill="none" stroke="#ba5b38" stroke-width="3.4"/></g>
+</g>
+</svg>

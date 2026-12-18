@@ -17,22 +17,33 @@ $green-color-lime:    #B7D12A !default;
 $green-color-dark:    #009f06 !default;
 $green-color-light:   #ddffdd !default;
 $green-color-bright:  #11D68B !default;
-$purple-color:        #d64000 !default; //orange (matches diagramchasing.fun)
-$highlight-color:     #ffbfa3 !default; //light orange for highlighted words
-$highlight-color-dark: #ff773d !default;
+// Diagram Chasing, "Votes in a Name" (github.com/diagram-chasing/votes-in-a-name, src/lib/styles/app.css).
+// The story's colours are oklch; these are the same colours in hex.
+$terracotta:          #ba5b38; // --color-accent  oklch(58.02% 0.132 40.3), headings, links, spot colour
+$terracotta-dark:     #772a0d; // the accent darkened (oklch 40% 0.12 38), for link text: deep enough to stand out from body text
+$terracotta-tint:     #fce6dc; // the accent lightened (oklch 94% 0.025 45), a pale wash behind highlighted words
+$terracotta-ink:      #5f2c1a; // the accent very dark (oklch 36% 0.08 40), for words on the tint
+$story-ink:           #111000; // --color-black   oklch(16.76% 0.04 106.83), a warm black
+$story-ink-soft:      #535146; // --color-gray-700 oklch(43.34% 0.018 98.6)
+$story-paper:         #f0eee5; // --color-gray-100 oklch(94.82% 0.012 96.43)
+$story-rule:          #e8e5d8; // --color-gray-200 oklch(92.07% 0.018 96.12)
+
+$purple-color:        $terracotta !default; // the theme colour (the name is the theme's)
+$highlight-color:     $terracotta-tint !default; // behind highlighted words
+$highlight-color-dark: #d9825f !default;
 $highlight-pink:      #ffc2d6 !default; //light pink for award highlights
 $light-purple-color:  lighten($purple-color, 25%);
 $pink-color:          #f92080 !default;
 $pink-color-light:    #ffdddd !default;
 $yellow-color:        #efcc00 !default;
 
-$grey-color:          #404040 !default;
+$grey-color:          $story-ink-soft !default;
 $grey-color-light:    lighten($grey-color, 40%);
 $grey-color-dark:     #502c84; //purple
 $grey-900:            lighten($grey-color, 40%);
 
 $white-color: #ffffff !default;
-$black-color: #0a0a0a !default;
+$black-color: $story-ink !default;
 
 
 // Theme colors

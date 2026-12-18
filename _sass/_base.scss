@@ -4,12 +4,17 @@
 
 // Typography
 
-// System font stack (same as diagramchasing.fun), weights 400/500/700
-body, h1, h2, h3, h4, h5, h6, p, li, td, th, .navbar, .nav-link, .badge, .card, input, button {
-  font-family: 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, Roboto, sans-serif;
+// Asap, the face Diagram Chasing set "Votes in a Name" in (loaded in _includes/head.html).
+// Body text at 400 (the theme's MDB stylesheet would make it 300), headings heavy and terracotta.
+$font-story: 'Asap', 'Helvetica Neue', Arial, sans-serif;
+
+body, h1, h2, h3, h4, h5, h6, p, li, td, th, .navbar, .nav-link, .badge, .card, input, button, .btn {
+  font-family: $font-story;
 }
 
 body {
+  font-weight: 400;
+  font-size: 1.0625rem;
   line-height: 1.6;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
@@ -17,9 +22,19 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   line-height: 1.15;
+  text-wrap: balance;
+}
+
+// Section headings carry the accent, as the story's do; the page title stays in ink.
+article h2, article h3, .post-content h2, .post-content h3 {
+  color: var(--global-theme-color);
+}
+
+strong, b {
+  font-weight: 700;
 }
 
 // Spacing tweaks: keep the font size, but give the page more room and a tighter vertical rhythm
@@ -141,12 +156,21 @@ article p, article li {
   }
 }
 
-// Highlighted words: orange background, like diagramchasing.fun
-mark, .hl, .hl-pink {
-  padding: 0.05em 0.1em;
+// Highlighted words: a light tint of the terracotta of "Votes in a Name", the words in a very
+// dark terracotta on it.
+mark, .hl {
+  padding: 0.05em 0.25em;
+  border-radius: 3px;
   background: var(--global-highlight-color);
-  color: inherit;
-  mix-blend-mode: var(--global-highlight-blend);
+  color: var(--global-highlight-text) !important;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hl-pink {
+  padding: 0.05em 0.25em;
+  border-radius: 3px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -169,14 +193,24 @@ table {
 }
 
 a, table.table a {
-  color: var(--global-theme-color);
+  color: var(--global-link-color);
   &:hover {
-    color: var(--global-theme-color);
+    color: var(--global-link-color);
     text-decoration: underline;
   }
   &:hover:after :not(.nav-item.dropdown) {
     width: 100%;
   }
+}
+
+// Links in running text on the about page: a little heavier, with a soft underline
+.post:has(.profile) article p a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--global-link-color) 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  &:hover { text-decoration-color: var(--global-link-color); }
 }
 
 figure, img {
@@ -610,8 +644,15 @@ footer.sticky-bottom {
 
 // Publications
 
+// The research page runs a size smaller than the rest of the site, so more papers fit on a screen.
+.post:has(.publications) {
+  .post-title { font-size: 1.9rem; }
+  .post-description { font-size: 1.05rem; margin-bottom: 1.25rem; }
+}
+
 .publications {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
   h1 {
     color: var(--global-theme-color);
     font-size: 2rem;
@@ -626,13 +667,13 @@ footer.sticky-bottom {
     }
   }
   h2.year {
-    color: black;;
-    border-top: 1px solid black;
-    padding-top: 1rem;
-    margin-top: 2rem;
-    margin-bottom: -2rem;
-    text-align: right;
-    // font-size: 0.5rem;
+    color: var(--global-theme-color);
+    border-top: 1.5px solid var(--global-text-color);
+    font-size: 1.5rem;
+    padding-top: 0.75rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: left;
   }
   ol.bibliography {
     list-style: none;
@@ -640,14 +681,25 @@ footer.sticky-bottom {
     margin-top: 0;
 
     li {
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      // The paper's drawing (assets/img/publication_preview, made by _sketches/paper_sketches.py).
+      // It carries its own ruled frame, so no border or shadow here.
       .publication-preview {
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.75rem;
         img {
           display: block;
           width: 100%;
-          max-width: 200px;
+          max-width: 240px;
           height: auto;
+        }
+      }
+      .abbr.abbr-inline {
+        height: auto;
+        margin-bottom: 0.25rem;
+        abbr {
+          font-size: 0.75rem;
+          padding-left: 0.6rem;
+          padding-right: 0.6rem;
         }
       }
       .abbr {
@@ -672,7 +724,9 @@ footer.sticky-bottom {
       }
       .title {
         font-weight: bolder;
-        font-size: 1.08em;
+        font-size: 1.1em;
+        line-height: 1.35;
+        margin-bottom: 0.15rem;
       }
       .award {
         font-weight: bolder;
@@ -703,10 +757,11 @@ footer.sticky-bottom {
         a.btn {
           color: var(--global-text-color);
           border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
+          font-size: 0.7rem;
+          padding-left: 0.75rem;
+          padding-right: 0.75rem;
+          padding-top: 0.2rem;
+          padding-bottom: 0.2rem;
           &:hover {
             color: var(--global-theme-color);
             border-color: var(--global-theme-color);
@@ -752,25 +807,48 @@ footer.sticky-bottom {
   }
 }
 
+.drawings-credit {
+  margin-top: 2.5rem;
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+}
+
 // Press
 
+.post:has(.press) {
+  .post-title { font-size: 1.9rem; }
+  .post-description { font-size: 1.05rem; margin-bottom: 1.25rem; }
+}
+
 .press {
+  font-size: 0.9rem;
   .press-item {
     margin: 0;
-    p { margin-bottom: 0.25rem; }
+    align-items: center;
+    p { margin-bottom: 0.2rem; }
+  }
+  // A small ink drawing for each item (assets/img/press, made by _sketches/press_icons.py)
+  .press-icon {
+    img { width: 3.25rem; height: 3.25rem; display: block; }
+  }
+  .press-year, .press-outlet { margin-bottom: 0 !important; }
+  @media (max-width: 575.98px) {
+    .press-headline { margin-top: 0.4rem; }
   }
   .press-year {
     font-weight: bold;
+    font-size: 0.85em;
+    letter-spacing: 0.02em;
   }
   .press-outlet {
     color: var(--global-text-color-light);
     font-style: italic;
   }
   .press-related {
-    font-size: 0.9rem;
+    font-size: 0.85em;
     color: var(--global-text-color-light);
   }
-  hr { margin: 0.75rem 0; }
+  hr { margin: 0.6rem 0; }
 }
 
 // Rouge Color Customization
@@ -796,13 +874,13 @@ pre {
 
 // Inline `code` in markdown is used for emphasised words: render as a highlight
 code {
-  color: inherit;
+  color: var(--global-highlight-text);
   background-color: var(--global-highlight-color);
-  mix-blend-mode: var(--global-highlight-blend);
   font-family: inherit;
   font-size: inherit;
-  border-radius: 0;
-  padding: 0.05em 0.1em;
+  font-weight: 600;
+  border-radius: 3px;
+  padding: 0.05em 0.25em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }

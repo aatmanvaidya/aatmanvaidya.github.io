@@ -4,10 +4,11 @@
       <div class="row">
         <div class="{% if entry.preview %}col-sm-3 publication-preview{% else %}col-sm-2 abbr{% endif %}">
         {%- if entry.preview -%}
+          {%- comment -%} The drawings are decorative: the title beside each says what it is. {%- endcomment -%}
           {% if entry.preview contains '://' -%}
-          <img class="z-depth-0 rounded" src="{{ entry.preview }}" alt="">
+          <img src="{{ entry.preview }}" alt="" loading="lazy">
           {%- else -%}
-          <img class="z-depth-0 rounded" src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="">
+          <img src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="" loading="lazy">
           {%- endif -%}
         {%- elsif entry.abbr -%}
           {%- if site.data.venues[entry.abbr] -%}
@@ -23,10 +24,14 @@
         </div>
 
         <!-- Entry bib key -->
-        <div id="{{entry.key}}" class="col-sm-8">
+        <div id="{{entry.key}}" class="{% if entry.preview %}col-sm-9{% else %}col-sm-8{% endif %}">
         {% if entry.type == "thesis" -%}
           {{reference}}
         {%- else %}
+          {%- if entry.preview and entry.abbr %}
+          <!-- Venue, beside the title when the drawing takes the left column -->
+          <div class="abbr abbr-inline"><abbr class="badge">{{entry.abbr}}</abbr></div>
+          {%- endif %}
           <!-- Title -->
           <div class="title">{{entry.title}}</div>
           <!-- Author -->

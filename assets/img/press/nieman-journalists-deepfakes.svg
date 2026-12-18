@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="A reporter's notebook with an audio waveform, part of it marked">
+<title>A reporter's notebook with an audio waveform, part of it marked</title>
+<defs>
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<clipPath id="s1"><path d="M22 16 H76 Q80 16 80 20 V84 Q80 88 76 88 H22 Q18 88 18 84 V20 Q18 16 22 16 Z" transform="translate(4 4)"/></clipPath>
+</defs>
+<g filter="url(#ink)" stroke-linecap="round" stroke-linejoin="round">
+<g clip-path="url(#s1)"><path d="M0 0 L-100 100M5 0 L-95 100M10 0 L-90 100M15 0 L-85 100M20 0 L-80 100M25 0 L-75 100M30 0 L-70 100M35 0 L-65 100M40 0 L-60 100M45 0 L-55 100M50 0 L-50 100M55 0 L-45 100M60 0 L-40 100M65 0 L-35 100M70 0 L-30 100M75 0 L-25 100M80 0 L-20 100M85 0 L-15 100M90 0 L-10 100M95 0 L-5 100M100 0 L0 100M105 0 L5 100M110 0 L10 100M115 0 L15 100M120 0 L20 100M125 0 L25 100M130 0 L30 100M135 0 L35 100M140 0 L40 100M145 0 L45 100M150 0 L50 100M155 0 L55 100M160 0 L60 100M165 0 L65 100M170 0 L70 100M175 0 L75 100M180 0 L80 100M185 0 L85 100M190 0 L90 100M195 0 L95 100M200 0 L100 100M205 0 L105 100" fill="none" stroke="#111000" stroke-width="1.6"/></g>
+<path d="M22 16 H76 Q80 16 80 20 V84 Q80 88 76 88 H22 Q18 88 18 84 V20 Q18 16 22 16 Z" fill="#ffffff" stroke="#111000" stroke-width="4.2"/>
+<path d="M26 10 V22" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M35 10 V22" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M44 10 V22" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M53 10 V22" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M62 10 V22" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M71 10 V22" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M25 51 V57" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M30.2 47 V61" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M35.4 43 V65" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M40.6 49 V59" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M45.8 41 V67" fill="none" stroke="#ba5b38" stroke-width="3"/>
+<path d="M51 39 V69" fill="none" stroke="#ba5b38" stroke-width="3"/>
+<path d="M56.2 45 V63" fill="none" stroke="#ba5b38" stroke-width="3"/>
+<path d="M61.4 50 V58" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M66.6 46 V62" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M71.8 48 V60" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M44 32 H62 V76 H44 Z" fill="none" stroke="#ba5b38" stroke-width="1.8" stroke-dasharray="3 3"/>
+<path d="M26 82 H54" fill="none" stroke="#111000" stroke-width="2"/>
+</g>
+</svg>

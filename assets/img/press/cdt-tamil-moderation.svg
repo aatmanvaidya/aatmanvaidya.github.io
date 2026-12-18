@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="A speech bubble in Tamil script, half of it hatched over">
+<title>A speech bubble in Tamil script, half of it hatched over</title>
+<defs>
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<clipPath id="s1"><path d="M14 18 H86 Q90 18 90 22 V62 Q90 66 86 66 H40 L26 80 L29 66 H14 Q10 66 10 62 V22 Q10 18 14 18 Z" transform="translate(4 4)"/></clipPath>
+<clipPath id="c2"><rect x="54" y="20" width="34" height="44"/></clipPath>
+</defs>
+<g filter="url(#ink)" stroke-linecap="round" stroke-linejoin="round">
+<g clip-path="url(#s1)"><path d="M0 0 L-100 100M5 0 L-95 100M10 0 L-90 100M15 0 L-85 100M20 0 L-80 100M25 0 L-75 100M30 0 L-70 100M35 0 L-65 100M40 0 L-60 100M45 0 L-55 100M50 0 L-50 100M55 0 L-45 100M60 0 L-40 100M65 0 L-35 100M70 0 L-30 100M75 0 L-25 100M80 0 L-20 100M85 0 L-15 100M90 0 L-10 100M95 0 L-5 100M100 0 L0 100M105 0 L5 100M110 0 L10 100M115 0 L15 100M120 0 L20 100M125 0 L25 100M130 0 L30 100M135 0 L35 100M140 0 L40 100M145 0 L45 100M150 0 L50 100M155 0 L55 100M160 0 L60 100M165 0 L65 100M170 0 L70 100M175 0 L75 100M180 0 L80 100M185 0 L85 100M190 0 L90 100M195 0 L95 100M200 0 L100 100M205 0 L105 100" fill="none" stroke="#111000" stroke-width="1.6"/></g>
+<path d="M14 18 H86 Q90 18 90 22 V62 Q90 66 86 66 H40 L26 80 L29 66 H14 Q10 66 10 62 V22 Q10 18 14 18 Z" fill="#ffffff" stroke="#111000" stroke-width="4.2"/>
+<g transform="translate(20 36)"><path d="M0 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M6.85 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M13.51 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M20.6 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M27.34 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M33.94 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M41.04 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M48.91 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 " fill="none" stroke="#111000" stroke-width="3"/></g>
+<g transform="translate(20 54)"><path d="M0 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M7.65 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M14.48 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M21.79 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M28.7 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 M35.46 0 q0 -5 3 -5 q3 0 3 3 q0 2 -2 2 " fill="none" stroke="#111000" stroke-width="3"/></g>
+<g clip-path="url(#c2)"><rect x="54" y="20" width="34" height="44" fill="#ffffff"/><path d="M50 10 L0 70M55 10 L5 70M60 10 L10 70M65 10 L15 70M70 10 L20 70M75 10 L25 70M80 10 L30 70M85 10 L35 70M90 10 L40 70M95 10 L45 70M100 10 L50 70M105 10 L55 70M110 10 L60 70M115 10 L65 70M120 10 L70 70M125 10 L75 70M130 10 L80 70M135 10 L85 70M140 10 L90 70M145 10 L95 70" fill="none" stroke="#ba5b38" stroke-width="2"/></g>
+<path d="M54 20 V64" fill="none" stroke="#111000" stroke-width="3"/>
+<path d="M14 18 H86 Q90 18 90 22 V62 Q90 66 86 66 H40 L26 80 L29 66 H14 Q10 66 10 62 V22 Q10 18 14 18 Z" fill="none" stroke="#111000" stroke-width="4.2"/>
+</g>
+</svg>
