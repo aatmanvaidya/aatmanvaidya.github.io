@@ -813,6 +813,15 @@ footer.sticky-bottom {
   color: var(--global-text-color-light);
 }
 
+// Navbar: the "work samples" tab, kept on one line, with an arrow to show it leaves the site
+.nav-link.nav-external { white-space: nowrap; }
+.nav-external-mark {
+  font-size: 0.75em;
+  margin-left: 0.1em;
+  vertical-align: 0.15em;
+  opacity: 0.7;
+}
+
 // Press
 
 .post:has(.press) {

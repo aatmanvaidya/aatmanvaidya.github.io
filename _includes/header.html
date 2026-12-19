@@ -101,6 +101,14 @@
                   </a>
                 </li>
               {% endif %}
+              {% if site.portfolio_url %}
+                <!-- "work samples": the research portfolio, a separate site, so it opens in a new tab -->
+                <li class="nav-item">
+                  <a class="nav-link nav-external" href="{{ site.portfolio_url }}" target="_blank" rel="noopener">
+                    work samples<span class="nav-external-mark" aria-hidden="true">&#8599;</span>
+                  </a>
+                </li>
+              {% endif %}
               {%- if site.enable_darkmode %}
 
               <!-- Toogle theme mode -->
