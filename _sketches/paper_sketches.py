@@ -1,69 +1,28 @@
 """
 One drawing per paper for the research page (_pages/publications.md, _layouts/bib.html).
 
-    python3 _sketches/paper_sketches.py          # writes assets/img/publication_preview/*.svg
+    python3 _sketches/paper_sketches.py              # writes assets/img/publication_preview/*.svg
+    python3 _sketches/paper_sketches.py uli-dataset  # only this one
 
-Each drawing carries the paper's main finding, drawn in the manner of Diagram Chasing's
-"Votes in a Name" (see ink.py). Standard library only.
+Each drawing carries the paper's main finding, in the manner of Reechik Banerjee's drawings for
+Diagram Chasing's "Votes in a Name" (AGENTS.md, section 4). brush.py is the pen, people.py the
+figures, props.py the objects. Standard library only.
 """
 
 from __future__ import annotations
 
-import math
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(__file__))
-from ink import (  # noqa: E402
-    INK, PAPER, SPOT, W, H, Sketch, arrow, book, bubble, bust, card, f, frame, frame_edges, g,
-    hatch_fill, hatch_strip, head, path, robot, script_marks, scribble, spiky, stipple, stripes,
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from brush import INK, PAPER, SPOT, Sketch, ellipse_d, rect_d  # noqa: E402
+from people import person, portrait  # noqa: E402
+from props import (  # noqa: E402
+    arrow, bolt_arrow, book, bubble, bulb, burst, card, claw, cog, cross, flat_book, football, magnifier, padlock, panel,
+    phone, robot_head, rules, seven, star, swear, tick, tube, writing,
 )
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "img", "publication_preview")
-
-
-def circle(cx, cy, r, fill=PAPER, sw=2.2, stroke=INK, extra=""):
-    st = f' stroke="{stroke}" stroke-width="{f(sw)}"' if stroke else ""
-    return f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" fill="{fill}"{st}{extra}/>'
-
-
-def rect(x, y, w, h, fill=PAPER, sw=2.2, rx=0, stroke=INK, extra=""):
-    st = f' stroke="{stroke}" stroke-width="{f(sw)}"' if stroke else ""
-    return f'<rect x="{f(x)}" y="{f(y)}" width="{f(w)}" height="{f(h)}" rx="{f(rx)}" fill="{fill}"{st}{extra}/>'
-
-
-def lines(x, y, widths, gap=6, sw=2, color=INK):
-    return path("".join(f"M{f(x)} {f(y + i * gap)}h{f(w)}" for i, w in enumerate(widths)), stroke=color, sw=sw)
-
-
-def star(cx, cy, r, fill=INK, sw=1.4):
-    pts = []
-    for i in range(10):
-        a = -math.pi / 2 + i * math.pi / 5
-        rr = r if i % 2 == 0 else r * 0.45
-        pts.append(f"{f(cx + rr * math.cos(a))} {f(cy + rr * math.sin(a))}")
-    return path("M" + "L".join(pts) + "Z", fill=fill, sw=sw)
-
-
-def football(r=11):
-    """A football: a black pentagon in the middle, seams out to the edge."""
-    pent = []
-    for i in range(5):
-        a = -math.pi / 2 + i * 2 * math.pi / 5
-        pent.append((r * 0.38 * math.cos(a), r * 0.38 * math.sin(a)))
-    d = "M" + "L".join(f"{f(x)} {f(y)}" for x, y in pent) + "Z"
-    seams = "".join(f"M{f(x)} {f(y)}L{f(x * 2.5)} {f(y * 2.5)}" for x, y in pent)
-    return circle(0, 0, r, sw=2) + path(seams, sw=1.3) + path(d, fill=INK, stroke=None)
-
-
-def seven(x, y, s=1.0, color=INK):
-    return path(f"M{f(x - 4 * s)} {f(y - 6 * s)}H{f(x + 4 * s)}L{f(x - 1 * s)} {f(y + 6 * s)}", stroke=color, sw=2.4 * s)
-
-
-def mini_head(sk, hair, x, y, s=0.62, flip=False, **kw):
-    """A small head and shoulders, for crowds and network nodes."""
-    sx = -s if flip else s
-    return g(bust(sk, hair=hair, depth=16, **kw), f"translate({f(x)} {f(y)}) scale({f(sx)} {f(s)})")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "img", "publication_preview")
 
 
 # ------------------------------------------------------------------ 1. EU and UK gambling ads
@@ -71,68 +30,65 @@ def mini_head(sk, hair, x, y, s=0.62, flip=False, **kw):
 
 def ads_eu_uk() -> Sketch:
     """Advertisers leave targeting open (a wide-mouthed funnel: anyone is eligible); Meta's
-    delivery decides who sees the ad, by what it shows. The football tipster slip comes out to
-    a crowd of young men, the slot reels to a few women."""
-    sk = Sketch(11, "Two gambling ads fall into one wide funnel. The football betting slip comes out to a crowd of men; the slot machine to a few women.")
-    sk.add(frame(sk, dots=22, avoid=[(110, 100, 180, 110)]))
+    delivery, the cog in the black machine, decides who sees the ad by what it shows. The
+    football slip comes out to a crowd of men, the slot reels to a couple of women."""
+    sk = Sketch(11, "Two gambling ads drop into one wide black funnel with a cog on it. The football betting slip comes out to a crowd of men; the slot machine to two women.")
+    with panel(sk, 18, avoid=[(10, 10, 130, 100), (260, 10, 130, 100), (120, 40, 160, 150), (10, 150, 270, 150), (270, 180, 130, 120)]):
+        # the sports ad: a football and a slip
+        with sk.at(24, 20, rot=-5):
+            card(sk, 104, 78)
+            sk.dot(15, 13, 4.6)
+            rules(sk, 25, 10.5, [40, 24], gap=5.6)
+            sk.shape(rect_d(11, 23, 85, 46, 2), SPOT, 2)
+            with sk.at(34, 46):
+                football(sk, 15)
+            with sk.at(60, 28, rot=7):
+                sk.shape(rect_d(0, 0, 28, 36, 1), PAPER, 1.8)
+                rules(sk, 5, 8, [18, 12, 16], gap=6.4, w=1.6)
+                with sk.at(17, 29):
+                    tick(sk, 9, w=2.2)
+        # the casino ad: three reels and a lever
+        with sk.at(272, 11, rot=5):
+            sk.stroke("M101 48 L112 47 L112 24", 3.6, ends=(1, 1))
+            card(sk, 104, 78)
+            sk.dot(15, 13, 4.6)
+            rules(sk, 25, 10.5, [36, 26], gap=5.6)
+            sk.mass(rect_d(11, 23, 85, 46, 3))
+            for i in range(3):
+                sk.fill(rect_d(16.5 + i * 25.4, 29, 22, 34, 2), PAPER)
+                with sk.at(27.6 + i * 25.4, 46):
+                    seven(sk, 21, SPOT if i == 1 else INK, 4)
+            sk.shape(ellipse_d(112, 21, 5), SPOT, 2)
 
-    # the sports ad: a football and a betting slip on terracotta
-    a = [card(sk, 96, 74)]
-    a.append(circle(11, 11, 5, fill=INK, stroke=None))
-    a.append(lines(20, 9, [34, 20], gap=5, sw=1.8))
-    a.append(rect(7, 22, 82, 44, fill=SPOT, sw=1.8, rx=2))
-    a.append(g(football(12), "translate(30 44)"))
-    slip = [rect(0, 0, 30, 36, sw=1.6, rx=1), lines(5, 7, [20, 14, 18, 10], gap=6, sw=1.4)]
-    slip.append(path("M18 27 l3 3 6 -7", stroke=SPOT, sw=2))
-    a.append(g(slip, "translate(52 26) rotate(8 15 18)"))
-    sk.add(g(a, "translate(22 18) rotate(-5 48 37)"))
+        arrow(sk, "M126 58 C146 56 164 66 172 88", 2.4, dash=5.5)
+        arrow(sk, "M274 58 C254 56 238 66 230 88", 2.4, dash=5.5)
 
-    # the casino ad: three slot reels of sevens and a lever
-    b = [card(sk, 96, 74)]
-    b.append(circle(11, 11, 5, fill=INK, stroke=None))
-    b.append(lines(20, 9, [30, 22], gap=5, sw=1.8))
-    b.append(rect(7, 22, 82, 44, fill=INK, sw=1.8, rx=2))
-    for i in range(3):
-        b.append(rect(14 + i * 23, 30, 19, 28, fill=PAPER, sw=1.4, rx=2))
-        b.append(seven(23.5 + i * 23, 44, 1.0, color=SPOT if i == 1 else INK))
-    b.append(path("M89 36 h6 v-14", sw=2.2))
-    b.append(circle(95, 19, 3.6, fill=SPOT, sw=1.6))
-    sk.add(g(b, "translate(282 18) rotate(5 48 37)"))
+        # the machine: open wide at the top, the cog inside deciding
+        sk.mass("M138 106 C152 116 250 116 264 106 L223 158 L223 174 L179 174 L179 158 Z", flecks=1.6)
+        sk.shape(ellipse_d(201, 105, 63, 10.5), PAPER, 2.8)
+        sk.mass(ellipse_d(201.6, 107, 51, 6), flecks=0)
+        with sk.at(201, 140):
+            cog(sk, 16.5)
+        sk.stroke("M180 164.6 L222 164.4", 1.6, PAPER, ends=(1, 1))
+        # out of it, a run of footballs one way, a couple of sevens the other
+        for x, y, r in [(189, 186, 6.6), (174, 197, 7), (158, 208, 7.4)]:
+            with sk.at(x, y):
+                football(sk, r, 1.7)
+        for x, y, rot in [(218, 187, 8), (238, 203, 16), (256, 222, 24)]:
+            with sk.at(x, y, rot=rot):
+                sk.mass(rect_d(-7.4, -8.4, 14.8, 16.8, 2.6), SPOT, flecks=0)
+                seven(sk, 10.6, PAPER, 2.6)
 
-    # both drop into the funnel
-    sk.add(arrow(98, 100, 118, 118, 150, 124, sw=2, dash="4 4"))
-    sk.add(arrow(306, 100, 284, 118, 252, 124, sw=2, dash="4 4"))
-
-    # the funnel: wide open at the top, a black body with a cog on it (the delivery system)
-    body = "M112 132 Q200 150 288 132 L222 196 L222 210 L178 210 L178 196 Z"
-    sk.add(path(body, fill=INK, sw=2.6))
-    sk.add(hatch_fill(sk, "M112 132 Q200 150 288 132 L280 140 Q200 158 120 140 Z", (110, 130, 180, 30), gap=3, angle=0, sw=1, color=PAPER))
-    sk.add(f'<ellipse cx="200" cy="130" rx="89" ry="12" fill="{PAPER}" stroke="{INK}" stroke-width="2.6"/>')
-    sk.add(f'<ellipse cx="200" cy="131" rx="74" ry="7" fill="{INK}"/>')
-    teeth = []
-    for i in range(8):
-        a_ = i * math.pi / 4
-        teeth.append(f"M{f(200 + 10 * math.cos(a_))} {f(168 + 10 * math.sin(a_))}L{f(200 + 15 * math.cos(a_))} {f(168 + 15 * math.sin(a_))}")
-    sk.add(path("".join(teeth), stroke=PAPER, sw=4.2, extra=' stroke-linecap="butt"'))
-    sk.add(circle(200, 168, 10.5, fill=INK, stroke=PAPER, sw=2.2))
-    sk.add(circle(200, 168, 3.6, fill=PAPER, stroke=None))
-
-    # two chutes out of the neck, a wide one to the left and a narrow one to the right
-    sk.add(path("M186 210 Q170 236 128 240", stroke=INK, sw=17))
-    sk.add(path("M186 210 Q170 236 128 240", stroke=PAPER, sw=12.5))
-    sk.add(path("M214 210 Q226 234 264 240", stroke=INK, sw=11))
-    sk.add(path("M214 210 Q226 234 264 240", stroke=PAPER, sw=6.5))
-    sk.add(g(football(5.5), "translate(160 232)"))
-    sk.add(seven(238, 231, 0.55, color=SPOT))
-
-    # who it reaches: many men on the left, a few women on the right
-    men = [("short", 30, 238), ("parted", 58, 246), ("curly", 86, 238), ("short", 112, 266), ("parted", 44, 274), ("short", 78, 280), ("curly", 20, 280)]
-    for i, (hair, x, y) in enumerate(men):
-        sk.add(mini_head(sk, hair, x, y, s=0.6, shirt=["white", "black", "stripe"][i % 3], moustache=(i == 4)))
-    women = [("long", 292, 248), ("bun", 322, 258)]
-    for i, (hair, x, y) in enumerate(women):
-        sk.add(mini_head(sk, hair, x, y, s=0.6, shirt="white", flip=True, glasses=(i == 1)))
-    sk.edges = frame_edges(sk)
+        # who it reaches. Men, packed in; they look up at the machine
+        back = [("side", "shirt", 46, 192), ("crop", "black", 84, 186), ("curly", "tee", 118, 197)]
+        front = [("balding", "tee", 36, 238), ("crop", "stripe", 90, 240), ("side", "black", 142, 243), ("curly", "shirt", 186, 249)]
+        for i, (hair, top, x, y) in enumerate(back + front):
+            with sk.at(x, y, s=0.84, lw=1.0):
+                person(sk, hair, top, mini=True, face="square" if i % 2 else "long", moustache="thick" if i == 3 else None, beard=i == 1)
+        # and two women, turned towards it
+        for hair, top, x, y in [("long", "dupatta", 300, 226), ("bun", "stripe", 349, 236)]:
+            with sk.at(x, y, s=0.84, flip=True, lw=1.0):
+                person(sk, hair, top, mini=True, face="soft")
     return sk
 
 
@@ -141,68 +97,69 @@ def ads_eu_uk() -> Sketch:
 
 def info_seeking() -> Sketch:
     """Platforms specialise by intent, not topic: advice and explanation go to the chatbot,
-    quick facts to search, how-to to video. People carry a task across them by hand."""
-    sk = Sketch(22, "Three windows, a chatbot, a search engine and a video, each with its own kind of question; a note is carried from one to the next.")
-    sk.add(frame(sk, dots=20, avoid=[(14, 30, 372, 150)]))
+    quick facts to search, how-to to video. And people carry a task across them by hand."""
+    sk = Sketch(23, "Three windows, a chatbot, a search engine and a video, with dashed arrows from one to the next. Below, a woman in glasses holds up the note she carries between them.")
+    with panel(sk, 16, avoid=[(10, 10, 380, 130), (90, 150, 220, 130)]):
+        def window(w=112, h=94):
+            card(sk, w, h)
+            sk.stroke(f"M2 15 L{w - 1} 15", 2, ends=(1, 1))
+            for i in range(3):
+                sk.dot(11 + i * 7, 8, 1.9)
 
-    def window(x, y, rot, content):
-        w = [card(sk, 104, 92), path("M0 14 H104", sw=2), circle(8, 7, 2, fill=INK, stroke=None), circle(15, 7, 2, fill=INK, stroke=None), circle(22, 7, 2, fill=INK, stroke=None)]
-        w += content
-        return g(w, f"translate({x} {y}) rotate({rot} 52 46)")
+        # the chatbot: a question in black, a long answer with an idea in it
+        with sk.at(16, 25, rot=-4):
+            window()
+            with sk.at(50, 21):
+                bubble(sk, 54, 17, tail=(0.8, 6, 6), fill=INK, r=8)
+                rules(sk, 9, 8.6, [34], w=2.2, color=PAPER)
+            with sk.at(12, 46):
+                bubble(sk, 80, 34, tail=(0.16, -5, 8), r=9, lw=2.1)
+                with sk.at(18, 17):
+                    bulb(sk, 0.92)
+                rules(sk, 37, 11, [34, 28, 18], gap=6.6, w=1.9)
+        # search: a bar, then ranked links
+        with sk.at(146, 13, rot=1):
+            window()
+            sk.shape(rect_d(12, 22, 88, 16, 8), PAPER, 2.1)
+            with sk.at(22, 29.4):
+                sk.stroke(ellipse_d(0, 0, 3.6), 1.9)
+                sk.stroke("M2.6 2.8 L6 6", 2.2, ends=(1, 1))
+            sk.stroke("M34 30.4 L74 30", 1.9)
+            for i, (a, b) in enumerate([(48, 76), (34, 68), (54, 80)]):
+                sk.stroke(f"M14 {49 + i * 15} L{14 + a} {49 + i * 15}", 3.2, SPOT, ends=(1, 0.8))
+                sk.stroke(f"M14 {55.4 + i * 15} L{14 + b} {55.4 + i * 15}", 1.6, ends=(1, 0.6))
+        # video: a black screen, someone's hands-on how-to
+        with sk.at(275, 23, rot=4):
+            window()
+            sk.mass(rect_d(10, 21, 92, 53, 2), flecks=1.3)
+            sk.fill("M47 35 L68 47.6 L47 60 Z", PAPER)
+            sk.stroke("M12 83 L100 83", 2, ends=(1, 1))
+            sk.stroke("M12 83 L52 83", 4.6, SPOT, ends=(1, 1))
+            sk.shape(ellipse_d(53, 83, 4.4), PAPER, 1.9)
 
-    chat = [
-        rect(38, 22, 58, 18, fill=INK, rx=9, stroke=None),
-        lines(46, 29, [40, 26], gap=5, sw=1.8, color=PAPER),
-        rect(8, 46, 70, 34, rx=10, sw=1.8),
-        lines(16, 55, [52, 46, 30], gap=7, sw=1.8),
-        path("M12 84 l2 4 4 1.6 -4 1.6 -2 4 -2 -4 -4 -1.6 4 -1.6 z", fill=SPOT, sw=1),
-    ]
-    search = [
-        rect(10, 22, 84, 14, rx=7, sw=1.8),
-        circle(20, 29, 3.6, sw=1.6), path("M22.6 31.6 l3 3", sw=1.8),
-        path("M31 29 h40", sw=1.6),
-    ]
-    for i in range(3):
-        search.append(path(f"M12 {48 + i * 14}h{[44, 36, 50][i]}", stroke=SPOT, sw=2.4))
-        search.append(path(f"M12 {54 + i * 14}h{[70, 64, 58][i]}", sw=1.2))
-    video = [
-        rect(8, 21, 88, 46, fill=INK, rx=2, sw=1.8),
-        path("M44 34 L60 44 L44 54 Z", fill=PAPER, stroke=None),
-        path("M10 74 H94", sw=2.4),
-        path("M10 74 H46", stroke=SPOT, sw=4.2),
-        circle(46, 74, 3.6, fill=PAPER, sw=1.6),
-        lines(10, 83, [60], sw=1.4),
-    ]
-    sk.add(window(18, 38, -4, chat))
-    sk.add(window(148, 30, 1, search))
-    sk.add(window(278, 40, 4, video))
+        # the hand-offs
+        arrow(sk, "M92 134 C108 152 138 150 152 122", 2.8, SPOT, dash=7, head=9)
+        arrow(sk, "M250 122 C266 148 292 150 308 134", 2.8, SPOT, dash=7, head=9)
 
-    # what each is asked: a light bulb (explain, advise), a pin (look up, go to), a spanner (how to)
-    bulb = [path("M0 6 C-9 1 -8 -12 0 -12 C8 -12 9 1 0 6 Z", fill=PAPER, sw=2), path("M-3 7 h6 M-2.5 10 h5", sw=1.8), path("M-2 0 q2 -4 4 0", sw=1.2)]
-    pin = [path("M0 10 C-3 4 -8 0 -8 -5 A8 8 0 1 1 8 -5 C8 0 3 4 0 10 Z", fill=SPOT, sw=2), circle(0, -5, 2.8, fill=PAPER, sw=1.4)]
-    spanner = [path("M-6 9 L4 -3", sw=5.4), path("M-6 9 L4 -3", stroke=SPOT, sw=2.2),
-               g(rect(-7, -4, 14, 8, fill=INK, rx=1.5, stroke=None), "translate(4 -4) rotate(-50)")]
-    for (x, y, icon) in [(70, 20, bulb), (200, 16, pin), (330, 24, spanner)]:
-        sk.add(circle(x, y, 13, sw=2))
-        sk.add(g(icon, f"translate({x} {y + 1})"))
-
-    # the hand-off: a note carried from the chatbot's answer to search, then on to a video
-    note = [rect(-11, -8, 22, 16, sw=1.6, rx=1), lines(-7, -3, [14, 9], gap=5, sw=1.2)]
-    sk.add(arrow(96, 150, 126, 176, 158, 152, color=SPOT, sw=2.4, dash="5 4"))
-    sk.add(arrow(240, 150, 268, 178, 300, 156, color=SPOT, sw=2.4, dash="5 4"))
-    sk.add(g(note, "translate(126 168) rotate(-8)"))
-    sk.add(g(note, "translate(270 170) rotate(7)"))
-
-    # a desk, and the person seeking: looking up at the screens
-    sk.add(g(bust(sk, hair="bun", shirt="stripe", glasses=True, depth=60), "translate(200 194) scale(1.75)"))
-    sk.add(rect(5, 262, 390, 34, fill=PAPER, sw=2.6))
-    sk.add(hatch_strip(sk, 8, 266, 392, 266, depth=7, side=1, slant=40))
-    # a tea glass and a notebook on the desk
-    sk.add(path("M330 238 L333 262 H349 L352 238 Z", fill=PAPER, sw=2))
-    sk.add(path("M331 246 H351", sw=1.2))
-    sk.add(path("M335 247 L337 260 H345 L347 247 Z", fill=SPOT, stroke=None))
-    sk.add(g([rect(0, 0, 58, 12, sw=2, rx=1), path("M6 4 H40 M6 8 H30", sw=1.1)], "translate(40 250) rotate(-3)"))
-    sk.edges = frame_edges(sk)
+        # her desk, and what she carries
+        with sk.at(214, 206, s=1.42, lw=1.12):
+            with sk.at(-56, 12, rot=-8):
+                sk.shape("M-17 -20 L17 -21 L17.6 10 L-16.6 11 Z", PAPER, 2)
+                rules(sk, -11, -13.4, [22, 17, 21], gap=6.4, w=1.7)
+                sk.stroke("M-11 5.6 L-2 5.4", 3, SPOT, ends=(1, 1))
+            person(sk, "bun", "stripe", arm="hold", specs=True, nose="long")
+        sk.fill(rect_d(0, 272, 400, 40), PAPER)
+        sk.stroke("M2 272 L398 271", 2.8, ends=(1, 1))
+        # tea, and a stack of notes
+        with sk.at(318, 272):
+            sk.shape("M-11 -30 L-8 0 L8 0 L11 -30 Z", PAPER, 2.2)
+            sk.fill("M-9 -21 L-7 -2 L7 -2 L9 -21 Z", SPOT)
+            sk.stroke("M-10 -21.4 L10 -21.4", 1.6, ends=(1, 1))
+            sk.stroke("M-3 -37 C-6 -41 0 -43 -2.4 -48 M4 -37 C1 -41 7 -43 4.4 -48", 1.7, ends=(0.5, 0.4))
+        with sk.at(36, 272):
+            flat_book(sk, 64, 11, INK)
+            with sk.at(5, -11, rot=-2):
+                flat_book(sk, 54, 9, PAPER, lw=2)
     return sk
 
 
@@ -210,57 +167,73 @@ def info_seeking() -> Sketch:
 
 
 def betting_india() -> Sketch:
-    """Recruitment and harm, side by side: ads promise easy money (a crash game's plane
-    climbing, coins); the apps' one-star reviews describe withdrawals that never arrive."""
-    sk = Sketch(33, "A phone shows a betting ad, a little plane climbing a rising line over a pile of coins; beside it, a stack of one-star reviews and a locked withdrawal button.")
-    sk.add(frame(sk, dots=24, avoid=[(30, 20, 340, 260)]))
+    """Recruitment and harm, side by side: the ad promises easy money (a crash game's plane
+    climbing over a pile of coins); the reviews, one star each, are about withdrawals that
+    never come."""
+    sk = Sketch(34, "A hand holds up a phone with a betting ad on it: a little plane climbing a curve over a pile of coins. Beside it, a stack of one-star reviews and a padlocked button.")
+    with panel(sk, 20, avoid=[(20, 14, 160, 280), (190, 40, 200, 230)]):
+        # the hand behind the phone, and its sleeve
+        sk.fill("M50 300 C50 268 38 250 34 226 L150 206 C164 232 150 262 146 300 Z", PAPER)
+        sk.stroke("M54 300 C54 270 40 252 36 222", 2.8, ends=(1, 1))
+        sk.stroke("M146 300 C146 268 162 250 158 206", 3, ends=(1, 1))
+        sk.mass("M40 280 L160 276 L164 302 L36 302 Z", flecks=1.2)
+        with sk.at(42, 22, rot=-4):
+            phone(sk, 112, 214)
+            # the ad: a post with a promise in it
+            sk.dot(19, 27, 5)
+            rules(sk, 29, 24, [42, 26], gap=6, w=2)
+            ad = rect_d(13, 39, 86, 92, 2)
+            sk.fill(ad, SPOT)
+            with sk.clip(ad):
+                sk.shade("M13 131 L13 122 C44 122 64 108 74 88 C80 76 84 66 87 57 L87 131 Z", gap=4.6, angle=-48, w=1.7)
+                sk.stroke("M12 122 C44 122 64 108 74 88 C80 76 84 66 87 57", 5, PAPER, ends=(0.8, 0.9))
+            sk.stroke(ad, 2.2)
+            with sk.at(86, 53, rot=-58, s=1.3):  # the plane
+                sk.shape("M15 0 C11 -3 5 -3 1 -2.6 L-5 -13 L-9 -13 L-6 -2.4 L-12 -2 L-15 -6 L-18 -6 L-16 1 L-18 7 L-15 7 L-12 3 L-6 3.4 L-9 13 L-5 13 L1 3.6 C5 4 11 3 15 0 Z", PAPER, 1.7, light=0.1)
+            for k in range(6):  # coins, with one more dropping
+                y = 123 - k * 6
+                x = 31 + [0, 1.4, -0.8, 1, -1.2, 0.4][k]
+                sk.shape(f"M{x - 13} {y - 3} C{x - 13} {y + 5} {x + 13} {y + 5} {x + 13} {y - 3} C{x + 13} {y - 8.6} {x - 13} {y - 8.6} {x - 13} {y - 3} Z", PAPER, 1.8, light=0.1)
+                sk.stroke(f"M{x - 13} {y - 3} C{x - 12} {y + 1.4} {x + 12} {y + 1.4} {x + 13} {y - 3}", 1.4, ends=(1, 1))
+            sk.shape(ellipse_d(33, 72, 6.4, 7), PAPER, 1.8)
+            rules(sk, 14, 143, [74, 56, 68], gap=8, w=2.2)
+            sk.mass(rect_d(14, 170, 84, 21, 10), flecks=0.6)
+            sk.stroke("M38 180.6 L74 180", 3, PAPER, ends=(1, 1))
+        # the fingers come round the far edge, the thumb over the near one
+        for i, (x, y, rot) in enumerate([(160, 138, -7), (163, 158, -4), (163.6, 178, -1), (161, 197, 4)]):
+            with sk.at(x, y, rot=rot):
+                sk.shape("M4 -9.6 C-4 -10 -10 -10 -14 -6.6 C-18 -2 -17 5 -12 8 C-6 10.4 0 9.8 5 9.4 C14 8.4 13 -8.4 4 -9.6 Z", PAPER, 2.4)
+                sk.stroke("M-15 -3 C-11.4 -4.6 -10 1 -13.6 4.4", 1.4, ends=(0.6, 0.6))
+        sk.fill("M28 224 C24 204 26 190 34 176 C40 166 45 154 50 146 C57 140 65 146 63 154 C59 168 55 180 56 194 C58 212 50 230 44 236 Z", PAPER)
+        sk.stroke("M33 232 C25 206 26 190 34 176 C40 166 45 154 50 146 C57 140 65 146 63 154 C59 168 55 180 56 194 C57 204 54 214 50 222", 2.8, ends=(0.8, 0.5))
+        sk.stroke("M50 151 C54.6 147.6 59 151 57 157", 1.5, ends=(0.6, 0.6))
 
-    # the phone with the ad
-    p = [path("M6 2 Q0 3 0 12 L0 222 Q0 232 10 232 L104 232 Q114 232 114 222 L114 12 Q114 2 104 2 Z", fill=INK, sw=2.4)]
-    p.append(rect(7, 16, 100, 200, fill=PAPER, sw=1.4, rx=3))
-    p.append(circle(19, 30, 6, fill=INK, stroke=None))
-    p.append(lines(30, 27, [44, 28], gap=6, sw=1.8))
-    p.append(rect(13, 44, 88, 96, fill=SPOT, sw=1.8, rx=2))
-    p.append(hatch_fill(sk, "M14 139 L14 132 Q50 132 70 112 T100 62 L100 139 Z", (13, 60, 88, 80), gap=3.2, angle=-40, sw=1.1))
-    p.append(path("M16 132 Q50 132 70 112 T98 64", stroke=PAPER, sw=3.2))
-    # the plane, at the tip of the curve
-    plane = "M9 0 L-7 -2.5 L-10 -8 L-13 -7 L-10 -1 L-13 3 L-6 2.5 L-2 9 L1.5 9 L0 2 Z"
-    p.append(g(path(plane, fill=PAPER, sw=1.3), "translate(96 60) rotate(-48) scale(1.25)"))
-    # coins
-    for k in range(5):
-        cy = 128 - k * 5
-        p.append(f'<path d="M20 {cy} v4 a10 4 0 0 0 20 0 v-4" fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/>')
-        p.append(f'<ellipse cx="30" cy="{cy}" rx="10" ry="4" fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/>')
-    p.append(f'<ellipse cx="30" cy="108" rx="5" ry="1.8" fill="none" stroke="{SPOT}" stroke-width="1.4"/>')
-    p.append(lines(16, 154, [70, 56, 76], gap=8, sw=2))
-    p.append(rect(16, 184, 82, 20, fill=INK, rx=10, stroke=None))
-    p.append(path("M40 194 H74", stroke=PAPER, sw=2.6))
-    sk.add(g(p, "translate(34 30) rotate(-5 57 117)"))
+        # what the reviews say
+        def review(front=False):
+            card(sk, 158, 82)
+            if not front:
+                return
+            sk.shape(ellipse_d(21, 19, 8.6), PAPER, 2)
+            sk.shade(ellipse_d(21, 19, 8), gap=3.4, w=1.3)
+            rules(sk, 36, 15.4, [52, 34], gap=7, w=2.1)
+            for i in range(5):
+                star(sk, 21 + i * 18.6, 42, 8.2, INK if i == 0 else PAPER, 1.8)
+            rules(sk, 14, 60, [128, 96], gap=9, w=2)
 
-    # from install to complaint
-    sk.add(arrow(150, 58, 186, 22, 222, 52, color=SPOT, sw=2.6, dash="5 4"))
+        with sk.at(224, 76, rot=9, about=(79, 41)):
+            review()
+        with sk.at(217, 64, rot=-5, about=(79, 41)):
+            review()
+        with sk.at(211, 50, rot=2, about=(79, 41)):
+            review(True)
 
-    # one-star reviews, a stack of them
-    def review(stars_filled=1):
-        r = [card(sk, 150, 74)]
-        r.append(circle(14, 14, 7, fill="none", sw=1.6))
-        r.append(hatch_fill(sk, "M7 14 A7 7 0 1 1 21 14 A7 7 0 1 1 7 14 Z", (6, 6, 16, 16), gap=2.6, angle=-40, sw=1))
-        r.append(lines(27, 11, [46, 30], gap=6, sw=1.8))
-        for i in range(5):
-            r.append(star(14 + i * 15, 34, 6, fill=INK if i < stars_filled else PAPER, sw=1.3))
-        r.append(lines(9, 50, [126, 110, 72], gap=8, sw=1.5))
-        return r
-
-    sk.add(g(review(), "translate(222 98) rotate(6 75 37)"))
-    sk.add(g(review(), "translate(214 84) rotate(-3 75 37)"))
-    sk.add(g(review(), "translate(206 66) rotate(2 75 37)"))
-
-    # the withdrawal: an hourglass and a padlocked button
-    # the withdrawal button, locked, and still waiting
-    sk.add(g([rect(0, 0, 134, 34, fill=PAPER, rx=17, sw=2.6), path("M18 17 H66", sw=2.8)], "translate(226 206)"))
-    lock = [rect(-10, -3, 20, 16, fill=SPOT, sw=2, rx=2), path("M-6 -3 V-9 A6 6 0 0 1 6 -9 V-3", sw=2.4), circle(0, 4, 2, fill=PAPER, stroke=None)]
-    sk.add(g(lock, "translate(328 222)"))
-    sk.edges = frame_edges(sk)
+        # the withdraw button, locked
+        with sk.at(214, 206, rot=-2):
+            sk.shape(rect_d(0, 0, 156, 44, 22), PAPER, 3)
+            sk.hatch("M20 43.4 L136 43.4", depth=7, gap=3.6, w=1.8)
+            sk.stroke("M24 21 L84 20.6", 4.4, ends=(1, 0.8))
+            with sk.at(122, 25):
+                padlock(sk, 1.45)
     return sk
 
 
@@ -268,50 +241,50 @@ def betting_india() -> Sketch:
 
 
 def polarization() -> Sketch:
-    """Binary polarization detection across 22 languages. The model that did best first
-    learned related tasks (hate, toxicity, abuse, gender-based violence): the books it
-    stands on."""
-    sk = Sketch(44, "Two speech bubbles in different scripts clash in the middle, under a magnifying glass that stands on a stack of books.")
-    sk.add(frame(sk, dots=24, avoid=[(14, 50, 372, 240)]))
-    rng = sk.rng
+    """Is this text polarized? One yes/no question, asked in 22 languages. The model that did
+    best had first read its way through related tasks (hate, toxicity, abuse, gender-based
+    violence): the pile of books it stands on to reach the quarrel."""
+    sk = Sketch(47, "A black speech bubble and a white one, in different scripts, clash in mid-air. A small robot standing on a pile of books holds a magnifying glass up to the spark between them.")
+    with panel(sk, 16, avoid=[(10, 10, 380, 130), (110, 130, 180, 170)]):
+        # the two sides
+        with sk.at(16, 34, rot=-3):
+            bubble(sk, 164, 92, tail=(0.24, -12, 22), fill=INK, r=16)
+            for i, wd in enumerate([122, 104, 74]):
+                writing(sk, "deva", 20, 19 + i * 23, wd, size=12.6, w=2.3, color=PAPER, seed=7 + i)
+        with sk.at(221, 30, rot=3):
+            bubble(sk, 164, 92, tail=(0.78, 12, 22), r=16, lw=2.9, hatch=7)
+            for i, (kind, wd) in enumerate([("tamil", 118), ("tamil", 124), ("tamil", 70)]):
+                writing(sk, kind, 26, 18 + i * 22, wd, size=11.6, w=2.2, seed=21 + i)
+        # smaller voices, further off
+        for x, y, w_, kind, tail, sd in [(24, 172, 62, "latin", (0.7, 8, 10), 30), (58, 222, 56, "bangla", (0.75, 9, 9), 5), (318, 170, 60, "arabic", (0.3, -8, 10), 14), (288, 222, 58, "latin", (0.25, -9, 9), 13)]:
+            with sk.at(x, y):
+                bubble(sk, w_, 28, tail=tail, r=10, lw=2.1)
+                writing(sk, kind, 9, 9.6, w_ - 17, size=9, w=1.6, seed=sd)
 
-    # small bubbles in other scripts, along the top
-    for (x, y, w, kind, tail) in [(20, 16, 58, "tamil", "bl"), (96, 22, 46, "latin", "bl"), (258, 22, 50, "arabic", "br"), (324, 14, 56, "deva", "br")]:
-        sk.add(g([bubble(sk, w, 22, tail=tail, sw=2), script_marks(kind, 8, 15, w - 16, sw=1.4, rng=rng)], f"translate({x} {y})"))
-
-    # the two sides, pushing against each other
-    left = [bubble(sk, 162, 74, tail="bl", fill=SPOT, sw=2.6)]
-    for i in range(3):
-        left.append(script_marks("deva", 16, 24 + i * 18, [128, 112, 74][i], color=PAPER, sw=1.8, rng=rng))
-    sk.add(g(left, "translate(16 64) rotate(-4 81 37)"))
-    right = [bubble(sk, 162, 74, tail="br", fill=PAPER, sw=2.6)]
-    for i, k in enumerate(["latin", "arabic", "latin"]):
-        right.append(script_marks(k, 22, 26 + i * 18, [120, 100, 84][i], sw=1.8, rng=rng))
-    sk.add(g(right, "translate(222 78) rotate(4 81 37)"))
-
-    # the books it read first, stacked in the middle
-    books = [(160, 20, INK, "latin"), (146, 18, SPOT, "deva"), (156, 19, PAPER, "latin"), (138, 17, INK, "deva")]
-    y = 290
-    for i, (w, h, fill, marks) in enumerate(books):
-        x = 200 - w / 2 + [0, -6, 4, -2][i]
-        sk.add(rect(x, y - h, w, h, fill=fill, sw=2.2, rx=2))
-        band = PAPER if fill in (INK, SPOT) else INK
-        sk.add(path(f"M{f(x + 9)} {y - h} V{y} M{f(x + w - 9)} {y - h} V{y}", stroke=band, sw=1.2))
-        sk.add(g(script_marks(marks, 0, 0, 44, color=band, sw=1.3, rng=rng), f"translate({f(x + w / 2 - 22)} {f(y - h / 2 + 4)})"))
-        y -= h
-    top = y
-
-    # a reading glass on a stand, its lens over the clash
-    sk.add(f'<ellipse cx="200" cy="{top - 3}" rx="22" ry="5" fill="{INK}"/>')
-    sk.add(path(f"M200 {top - 4} V158", sw=10))
-    sk.add(path(f"M200 {top - 4} V158", stroke=SPOT, sw=5))
-    cx, cy, r = 200, 116, 38
-    sk.add(circle(cx, cy, r, fill=PAPER, sw=0, stroke=None, extra=' fill-opacity="0.55"'))
-    # inside the lens, the clash, enlarged: the edges of both bubbles and a spark
-    sk.add(g(spiky(sk, 13, n=8, inner=0.5, fill=SPOT, sw=2), f"translate({cx} {cy})"))
-    sk.add(circle(cx, cy, r, fill="none", sw=7))
-    sk.add(path(f"M{cx - 24} {cy - 14} Q{cx - 20} {cy - 26} {cx - 6} {cy - 30}", stroke=INK, sw=2))
-    sk.edges = frame_edges(sk)
+        # the books it read first
+        y = 293
+        for i, (w_, h, fill, script) in enumerate([(122, 18, INK, "latin"), (108, 16, PAPER, "deva"), (116, 17, INK, "tamil"), (98, 15, PAPER, "latin")]):
+            with sk.at(200 - w_ / 2 + [2, -4, 5, -1][i], y):
+                flat_book(sk, w_, h, fill, script)
+            y -= h
+        # the robot on top
+        with sk.at(196, 187, lw=1):
+            tube(sk, "M-8 28 L-8.6 39", 5)
+            tube(sk, "M8 28 L8.6 39", 5)
+            sk.mass("M-17 42 C-16 36 -4 36 -3 42 Z", flecks=0)
+            sk.mass("M3 42 C4 36 18 36 20 42 Z", flecks=0)
+            tube(sk, "M-17 14 C-29 18 -29 28 -23 33", 4.6)
+            tube(sk, "M16 13 C31 13 36 2 32 -12", 4.8)
+            sk.shape(rect_d(-17, 6, 34, 25, 6), PAPER, 2.5)
+            sk.mass(rect_d(-9, 12, 18, 11, 2), flecks=0)
+            with sk.at(-1, -13, s=0.84, lw=0.95):
+                robot_head(sk, mood="look")
+        # its glass, held up to the clash
+        with sk.at(200, 84):
+            magnifier(sk, 34, 40, rot=71, lw=6.4)
+            burst(sk, 22, n=9, inner=0.52, lw=2.6, squash=1)
+        with sk.at(227.4, 172, rot=-20, s=0.92):
+            claw(sk)
     return sk
 
 
@@ -319,53 +292,64 @@ def polarization() -> Sketch:
 
 
 def toxicity_model() -> Sketch:
-    """Users transform the toxicity they receive and pass it on; peace-bots placed in the
-    network lower what their neighbours are exposed to, depending on where they sit."""
-    sk = Sketch(55, "A network of people in circles. Spiky terracotta toxicity travels along some links; two small robots, peace-bots, sit at hubs and the links past them are calm.")
-    sk.add(frame(sk, dots=30))
+    """Users transform the toxicity they receive and pass it on. Peace-bots placed in the
+    network take it in and send on something calmer: jagged on one side of them, quiet on the
+    other."""
+    sk = Sketch(58, "A network of people in circles. On the left, jagged terracotta arrows of toxicity pass between them and run into two robots, the peace-bots. On the right, the links are calm dotted lines.")
+    with panel(sk, 18):
+        P = {
+            "a": (48, 58), "b": (148, 48), "c": (48, 160), "d": (84, 250), "e": (142, 148),
+            "g": (346, 52), "h": (354, 150), "i": (326, 248),
+        }
+        bots = {"x": (240, 116, 38), "y": (200, 240, 33)}
+        R = 28
 
-    nodes = {
-        "a": (58, 62, "short"), "b": (150, 42, "long"), "c": (250, 64, "curly"), "d": (346, 48, "parted"),
-        "e": (96, 150, "bun"), "f": (196, 150, "BOT"), "g": (306, 140, "short"),
-        "h": (50, 238, "parted"), "i": (150, 244, "long"), "j": (258, 236, "BOT"), "k": (350, 232, "bun"),
-    }
-    toxic = [("a", "b"), ("b", "e"), ("a", "e"), ("c", "d"), ("d", "g"), ("c", "f")]
-    calm = [("f", "e"), ("f", "g"), ("f", "i"), ("f", "j"), ("j", "i"), ("j", "k"), ("g", "k"), ("e", "h"), ("h", "i"), ("b", "c")]
-    R = 21
+        def cut(p, q, rp, rq):
+            (x1, y1), (x2, y2) = p, q
+            L = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+            ux, uy = (x2 - x1) / L, (y2 - y1) / L
+            return x1 + ux * rp, y1 + uy * rp, x2 - ux * rq, y2 - uy * rq
 
-    def ends(p, q):
-        (x1, y1, _), (x2, y2, _) = nodes[p], nodes[q]
-        L = math.hypot(x2 - x1, y2 - y1)
-        ux, uy = (x2 - x1) / L, (y2 - y1) / L
-        return x1 + ux * (R + 3), y1 + uy * (R + 3), x2 - ux * (R + 6), y2 - uy * (R + 6)
+        def dotted(p, q, rp, rq):
+            x1, y1, x2, y2 = cut(p, q, rp + 5, rq + 5)
+            n = max(3, round((((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5) / 8.4))
+            for i in range(n + 1):
+                sk.dot(x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n, 1.7)
 
-    for p, q in calm:
-        x1, y1, x2, y2 = ends(p, q)
-        sk.add(path(f"M{f(x1)} {f(y1)}L{f(x2)} {f(y2)}", sw=1.6, extra=' stroke-dasharray="1 5"'))
-    for p, q in toxic:
-        x1, y1, x2, y2 = ends(p, q)
-        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-        sk.add(path(f"M{f(x1)} {f(y1)}L{f(x2)} {f(y2)}", sw=7.5))
-        sk.add(path(f"M{f(x1)} {f(y1)}L{f(x2)} {f(y2)}", stroke=SPOT, sw=3.6))
-        ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
-        sk.add(g(path("M-5 -6 L4 0 L-5 6", sw=2.4), f"translate({f(x2 - 1)} {f(y2)}) rotate({f(ang)})"))
-        sk.add(g(spiky(sk, 7, n=7, inner=0.6, sw=1.6), f"translate({f(mx)} {f(my)})"))
+        X, Y = bots["x"][:2], bots["y"][:2]
+        for q, r in ((P["g"], R), (P["h"], R), (P["i"], R)):
+            dotted(X, q, 41, r)
+        dotted(Y, P["i"], 36, R)
+        dotted(X, Y, 41, 36)
+        dotted(P["g"], P["h"], R, R)
+        dotted(P["h"], P["i"], R, R)
+        for a, b in [("a", "b"), ("a", "c"), ("c", "e"), ("b", "e"), ("c", "d")]:
+            bolt_arrow(sk, *cut(P[a], P[b], R + 2, R + 4), kinks=1, amp=5.4, w=4.2)
+        for a, to, r in (("b", X, 46), ("e", X, 46), ("d", Y, 41)):
+            bolt_arrow(sk, *cut(P[a], to, R + 2, r), kinks=1, amp=5.4, w=4.2)
 
-    for key, (x, y, kind) in nodes.items():
-        cid = sk.uid("n")
-        sk.defs.append(f'<clipPath id="{cid}"><circle cx="{x}" cy="{y}" r="{R}"/></clipPath>')
-        sk.add(circle(x, y, R, fill=PAPER, sw=0))
-        if kind == "BOT":
-            inner = g(robot(), f"translate({x} {y + 6}) scale(0.72)")
-            sk.add(f'<g clip-path="url(#{cid})">{inner}</g>')
-            sk.add(circle(x, y, R, fill="none", sw=2.6))
-            sk.add(circle(x, y, R + 4.5, fill="none", sw=1.4))
-        else:
-            person = g(bust(sk, hair=kind, depth=30, shirt={"a": "black", "d": "stripe", "c": "spot"}.get(key, "white"), moustache=key == "h"),
-                       f"translate({x - 2} {y - 2}) scale(0.62)")
-            sk.add(f'<g clip-path="url(#{cid})">{person}</g>')
-            sk.add(circle(x, y, R, fill="none", sw=2.6))
-    sk.edges = frame_edges(sk)
+        faces = {
+            "a": dict(hair="crop", top="black", brow="cross", mouth="shout"),
+            "b": dict(hair="long", top="white", face="soft", brow="cross"),
+            "c": dict(hair="balding", top="collar", moustache="thick", brow="cross"),
+            "d": dict(hair="curly", top="spot", face="soft", brow="cross", mouth="shout"),
+            "e": dict(hair="side", top="collar", face="square", brow="cross"),
+            "g": dict(hair="bun", top="saree", flip=True, mouth="smile"),
+            "h": dict(hair="turban", top="collar", flip=True, face="square", mouth="smile"),
+            "i": dict(hair="scarf", top="white", flip=True, face="soft", mouth="smile"),
+        }
+        for k, kw in faces.items():
+            portrait(sk, *P[k], R, **kw)
+        for x, y, r in bots.values():
+            ring = ellipse_d(x, y, r)
+            sk.shape(ellipse_d(x, y, r + 4.6), INK, flecks=1)
+            sk.fill(ring, PAPER)
+            with sk.clip(ring):
+                with sk.at(x, y + r * 0.04, s=r / 35, lw=1):
+                    tube(sk, "M0 16 L0 26", 9)
+                    sk.shape(rect_d(-24, 25, 48, 40, 9), PAPER, 2.4)
+                    sk.mass(rect_d(-9, 32, 18, 12, 2), flecks=0)
+                    robot_head(sk)
     return sk
 
 
@@ -373,62 +357,72 @@ def toxicity_model() -> Sketch:
 
 
 def indic_llms() -> Sketch:
-    """What the models learn from: the web holds shelves of English and very little in
-    Indian languages (Hindi, the third most spoken language in the world, is about 0.2% of
-    Common Crawl). Models do well in the five biggest languages; past them, it is a guess."""
-    sk = Sketch(66, "A bookshelf: the top shelf packed with books; on the lower shelf a few books in Indian scripts, thinning out to almost nothing. A robot reads one of them.")
-    sk.add(frame(sk, dots=26, avoid=[(18, 20, 280, 250)]))
-    rng = sk.rng
+    """What the models learn from: shelves of English, a few books in Hindi and the other large
+    Indian languages, then almost nothing. Models do about as well as each language's shelf."""
+    sk = Sketch(68, "A bookcase. The top shelf is packed with books; on the lower shelf a few terracotta books in Indian scripts thin out to an empty corner. A robot stands beside it, reading one of them.")
+    with panel(sk, 12, avoid=[(10, 10, 270, 280), (280, 90, 110, 180)]):
+        rng = sk.rng
+        # the case
+        sk.fill("M20 24 L262 21 L263 284 L19 285 Z", PAPER)
+        sk.mass("M33 34 L250 32 L251 140 L33 141 Z", flecks=0)
+        sk.fill("M33 160 L251 159 L251 268 L33 269 Z", PAPER)
+        # top shelf: packed tight
+        x = 34.5
+        while x < 249:
+            w_ = min(rng.choice([9, 11, 13, 15, 17, 19]), 249.5 - x)
+            if w_ < 6:
+                break
+            h = rng.choice([84, 90, 94, 99, 78])
+            fill = rng.choice([INK, PAPER, PAPER])
+            with sk.at(x, 140):
+                book(sk, w_, h, fill, "latin" if w_ > 12 and rng.random() < 0.8 else None)
+            x += w_
+        # lower shelf: Hindi first, then thinning out
+        sk.hatch("M250 266 L250 164", depth=11, gap=4, w=1.7, vec=(-1, 0.82))
+        x = 35
+        for w_, h, script in [(27, 92, "deva"), (22, 84, "deva"), (18, 88, "bangla"), (17, 80, "tamil"), (11, 84, None), (7, 74, None)]:
+            with sk.at(x, 268):
+                book(sk, w_, h, SPOT, script)
+            x += w_
+        with sk.at(x + 24, 268, rot=-15):
+            book(sk, 6.6, 74, PAPER, bands=False)
+        # a cobweb where the rest should be
+        sk.stroke("M250 161 L212 172 M250 161 L222 192 M250 161 L240 204", 1.3, ends=(1, 0.4))
+        sk.stroke("M229 167.4 C230 175 233 178 236 178 C240 184 243 186 245.4 184", 1.2, ends=(0.8, 0.8))
+        sk.stroke("M217 171 C219 182 224 187 228 186 C233 195 238 198 241.6 196", 1.2, ends=(0.8, 0.8))
+        # rails and uprights
+        for y in (141, 269):
+            sk.shape(f"M20 {y} L262 {y - 1} L262 {y + 15} L20 {y + 16} Z", PAPER, 2.6)
+            sk.hatch(f"M24 {y + 15.4} L258 {y + 14.6}", depth=8, gap=3.6, w=1.7)
+        for x0 in (20, 249):
+            sk.shape(f"M{x0} 24 L{x0 + 13} 23.8 L{x0 + 13} 285 L{x0} 285 Z", PAPER, 2.6)
+            sk.stroke(f"M{x0 + 4.6} 34 C{x0 + 6} 80 {x0 + 3.6} 120 {x0 + 5} 156 M{x0 + 8.6} 120 C{x0 + 7.6} 170 {x0 + 9.6} 220 {x0 + 8} 274", 1.3, ends=(0.5, 0.4))
+        sk.shape("M14 16 L269 13 L269 25 L14 27 Z", PAPER, 2.8)
 
-    # the case
-    sk.add(rect(18, 18, 276, 250, fill=PAPER, sw=3))
-    sk.add(hatch_fill(sk, "M18 18 H32 V268 H18 Z M280 18 H294 V268 H280 Z", (18, 18, 276, 250), gap=3, angle=90, sw=1))
-    sk.add(path("M32 18 V268 M280 18 V268", sw=2.4))
-    for y in (130, 252):
-        sk.add(rect(32, y, 248, 10, fill=PAPER, sw=2.4))
-        sk.add(hatch_strip(sk, 34, y + 11, 278, y + 11, depth=6, side=1, slant=40))
-    sk.add(rect(18, 268, 276, 8, fill=INK, stroke=None))
-
-    # top shelf: packed tight, English
-    x = 34
-    while x < 276:
-        w = rng.choice([7, 8, 9, 10, 12, 14])
-        if x + w > 278:
-            w = 278 - x
-        if w < 5:
-            break
-        h = rng.choice([86, 92, 96, 100, 104])
-        fill = rng.choice([INK, INK, PAPER, PAPER, PAPER])
-        sk.add(g(book(w, h, fill=fill, marks="latin" if w >= 10 else None, rng=rng), f"translate({x} 130)"))
-        x += w
-    # lower shelf: the Indian languages, thinning out
-    x = 34
-    langs = [(20, 96, "deva"), (17, 90, "deva"), (15, 94, "tamil"), (14, 86, "deva"), (13, 88, "tamil"),
-             (9, 80, None), (7, 84, None), (6, 76, None)]
-    for i, (w, h, marks) in enumerate(langs):
-        sk.add(g(book(w, h, fill=SPOT if i < 5 else PAPER, marks=marks, rng=rng), f"translate({x} 252)"))
-        x += w
-    # two thin books leaning in the empty space
-    sk.add(g(book(5, 78, fill=PAPER, bands=False), f"translate({x + 2} 252) rotate(18)"))
-    sk.add(g(book(4, 70, fill=SPOT, bands=False), f"translate({x + 44} 252) rotate(-6)"))
-    sk.add(stipple(sk, x + 56, 168, 270 - x - 56, 80, 10))
-    sk.add(path(f"M{x + 70} 150 q6 -5 12 0 M{x + 120} 176 q6 -5 12 0", sw=1.2))  # cobwebby nothing
-
-    # the robot, reading a thin book
-    rb = [
-        rect(-26, 30, 52, 70, fill=PAPER, sw=2.6, rx=8),
-        rect(-14, 44, 28, 22, fill=SPOT, sw=2, rx=3),
-        circle(-5, 55, 3.4, fill=PAPER, sw=1.4), circle(6, 55, 3.4, fill=PAPER, sw=1.4),
-        path("M-6 22 V30 M6 22 V30", sw=2.2),
-        g(robot(), "translate(0 4) scale(1.25)"),
-    ]
-    # arms holding up a book
-    rb.append(path("M-24 44 Q-40 38 -34 18", sw=6.2))
-    rb.append(path("M-24 44 Q-40 38 -34 18", stroke=PAPER, sw=2.6))
-    rb.append(g([rect(-4, -26, 30, 40, fill=SPOT, sw=2.2, rx=1.5), path("M11 -26 V14", sw=1.2), script_marks("deva", 2, -8, 20, color=PAPER, sw=1.3, rng=rng)], "translate(-58 24) rotate(-12)"))
-    sk.add(g(rb, "translate(338 150)"))
-    sk.add(f'<ellipse cx="338" cy="254" rx="36" ry="4" fill="{INK}"/>')
-    sk.edges = frame_edges(sk)
+        # the robot, with the one book it was given
+        with sk.at(327, 176):
+            sk.mass(ellipse_d(4, 106, 46, 4.6), flecks=0)
+            for sx in (-12, 14):
+                tube(sk, f"M{sx} 72 L{sx} 94", 7)
+                sk.mass(f"M{sx - 10} 105 C{sx - 10} 94 {sx + 14} 94 {sx + 18} 105 Z", flecks=0.6)
+            sk.shape(rect_d(-29, 6, 60, 68, 12), PAPER, 2.8)
+            sk.hatch("M-28 62 L-28 20", depth=7, gap=3.6, w=1.8)
+            sk.hatch("M-18 73 L18 73", depth=7, gap=3.6, w=1.8)
+            tube(sk, "M-3 -10 L-3 4", 11)
+            with sk.at(0, -36, s=1.3, lw=1.08):
+                robot_head(sk, mood="down")
+            tube(sk, "M30 22 C50 28 46 50 28 50", 6.6, w=2.5)
+            # the open book
+            with sk.at(2, 40, rot=-4):
+                sk.shape("M0 -20 C-9 -26 -22 -26 -31 -22 L-31 15 C-22 11 -9 11 0 17 C9 11 22 11 31 15 L31 -22 C22 -26 9 -26 0 -20 Z", SPOT, 2.6)
+                sk.stroke("M0 -20 L0 16.4", 2.2, ends=(1, 1))
+                writing(sk, "deva", -25, -14.6, 20, size=8.6, w=1.9, color=PAPER, seed=2)
+                writing(sk, "deva", -25, 0, 20, size=8.6, w=1.9, color=PAPER, seed=8)
+                rules(sk, 6, -11.6, [18, 15, 18, 10], gap=6, w=1.8, color=PAPER)
+            tube(sk, "M-29 22 C-52 28 -52 52 -32 52", 6.6, w=2.5)
+            for hx, r_ in ((-30, 78), (31, -78)):
+                with sk.at(hx, 51, rot=r_, s=0.86):
+                    claw(sk)
     return sk
 
 
@@ -436,45 +430,36 @@ def indic_llms() -> Sketch:
 
 
 def uli() -> Sketch:
-    """Experts who have faced or responded to online gendered abuse define and annotate it:
-    a post with the slur struck out, three questions, and the annotators who answer them."""
-    sk = Sketch(77, "A social media post with one word blacked out. Below it, three questions with tick boxes and a pencil, and four annotators in circles.")
-    sk.add(frame(sk, dots=22, avoid=[(36, 16, 330, 270)]))
+    """Gendered abuse, judged by the people it is aimed at: a post with the slur in it struck
+    out, and three annotators holding up what each of them says. They do not always agree."""
+    sk = Sketch(79, "A social media post with one word blacked out. Below it, three annotators, one in a saree, one in a headscarf, one with short curly hair, hold up cards: two ticks and a cross.")
+    with panel(sk, 16, avoid=[(30, 10, 340, 130), (20, 140, 370, 150)]):
+        with sk.at(46, 18, rot=-1.6, about=(154, 52)):
+            card(sk, 308, 104, r=8, lw=2.9)
+            sk.shape(ellipse_d(29, 26, 12), PAPER, 2.2)
+            with sk.clip(ellipse_d(29, 26, 11)):
+                sk.mass("M16 42 C16 28 42 28 42 42 Z", flecks=0)
+                sk.dot(29, 23, 5)
+            rules(sk, 49, 21, [74, 46], gap=9, w=2.6)
+            writing(sk, "deva", 22, 51, 104, size=12, w=2.3, seed=4)
+            sk.mass("M134 47 L213 45 L214 65 L133 66 Z", flecks=1.6)
+            writing(sk, "deva", 226, 51, 60, size=12, w=2.3, seed=17)
+            writing(sk, "deva", 22, 78, 170, size=12, w=2.3, seed=31)
+            for i, x in enumerate((232, 252, 272)):
+                sk.dot(x, 26, 2.4)
 
-    # the post
-    post = [card(sk, 300, 116)]
-    post.append(circle(20, 20, 10, fill="none", sw=1.8))
-    post.append(hatch_fill(sk, "M10 20 A10 10 0 1 1 30 20 A10 10 0 1 1 10 20 Z", (9, 9, 22, 22), gap=2.6, angle=45, sw=1.1))
-    post.append(lines(38, 15, [70, 44], gap=8, sw=2.2))
-    post.append(path("M14 50 H134 M14 66 H60 M134 66 H196 M14 82 H262 M14 98 H176", sw=2.6))
-    post.append(rect(68, 58, 58, 15, fill=INK, rx=2, stroke=None))   # the slur, struck out
-    post.append(path("M142 50 H276 M204 66 H282", sw=2.6))
-    post.append(path("M206 72 H280", stroke=SPOT, sw=3))
-    sk.add(g(post, "translate(48 18) rotate(-2 150 58)"))
+        def judge(x, y, s, mark, **kw):
+            with sk.at(x, y, s=s, lw=1.0):
+                with sk.at(-55, 4, rot=[-9, 5, -5][len(kw) % 3]):  # the card and its stick
+                    sk.stroke("M0 14 L0 50", 4.6, ends=(1, 1))
+                    sk.shape(rect_d(-19, -24, 38, 38, 4), SPOT if mark else PAPER, 2.6)
+                    with sk.at(0, -5):
+                        (tick(sk, 24, PAPER, 6) if mark else cross(sk, 23, INK, 5.4))
+                person(sk, arm="hold", hem=104, **kw)
 
-    # three questions to answer, and the pencil
-    q = [card(sk, 178, 82, rx=3)]
-    for i, ticked in enumerate([True, False, True]):
-        y = 16 + i * 25
-        q.append(rect(12, y - 8, 16, 16, fill=SPOT if ticked else PAPER, sw=2, rx=2))
-        if ticked:
-            q.append(path(f"M15.5 {y} l4 4 7 -9", stroke=PAPER, sw=2.4))
-        q.append(path(f"M38 {y}h{[118, 96, 128][i]}", sw=2.2))
-    sk.add(g(q, "translate(40 170) rotate(-2 89 41)"))
-    pencil = [rect(0, -4.5, 70, 9, fill=SPOT, sw=2), path("M70 -4.5 L82 0 L70 4.5 Z", fill=PAPER, sw=2),
-              path("M78 -1.4 L82 0 L78 1.4 Z", fill=INK, stroke=None), rect(-8, -4.5, 8, 9, fill=INK, stroke=None), path("M4 0 H64", stroke=PAPER, sw=1)]
-    sk.add(g(pencil, "translate(150 268) rotate(-38)"))
-
-    # the annotators, in circles like the story's poster portraits
-    people = [(268, 194, "long", "white", False), (330, 178, "bun", "spot", True), (300, 250, "bob", "black", False), (362, 240, "short", "stripe", False)]
-    for x, y, hair, shirt, glasses in people:
-        cid = sk.uid("n")
-        sk.defs.append(f'<clipPath id="{cid}"><circle cx="{x}" cy="{y}" r="25"/></clipPath>')
-        sk.add(circle(x, y, 25, fill=PAPER, sw=0, stroke=None))
-        inner = g(bust(sk, hair=hair, shirt=shirt, glasses=glasses, depth=30), f"translate({x - 2} {y - 3}) scale(0.74)")
-        sk.add(f'<g clip-path="url(#{cid})">{inner}</g>')
-        sk.add(circle(x, y, 25, fill="none", sw=2.6))
-    sk.edges = frame_edges(sk)
+        judge(98, 196, 1.04, True, hair="bun", top="saree", nose="long")
+        judge(224, 200, 1.04, True, hair="scarf", top="tee", face="soft")
+        judge(349, 194, 1.04, False, hair="curly", top="black", face="soft", nose="round", specs=True)
     return sk
 
 
@@ -483,27 +468,31 @@ def uli() -> Sketch:
 
 def toxicity_twitter() -> Sketch:
     """Users as transformers of toxicity: amplifiers send out more than they receive,
-    attenuators less, copycats about the same (93% of users)."""
-    sk = Sketch(88, "Three people, each receiving an angry message and passing it on: the first sends on a much bigger one, the second a smaller one, the third the same.")
-    sk.add(frame(sk, dots=24, avoid=[(14, 20, 372, 160)]))
-
-    cols = [
-        # x, incoming size, outgoing size, hair, shirt
-        (70, 10, 27, "short", "black"),
-        (200, 24, 10, "bun", "white"),
-        (330, 17, 17, "curly", "stripe"),
-    ]
-    for i, (x, rin, rout, hair, shirt) in enumerate(cols):
-        # the message coming in, from the top left, and going out, to the top right
-        sk.add(g([spiky(sk, rin, n=9 if rin < 15 else 12, inner=0.7, fill=PAPER, sw=2), scribble(sk, rin * 1.0, rin * 0.5, sw=1.5)], f"translate({x - 32} {40 + (24 - rin) * 0.6})"))
-        sk.add(g([spiky(sk, rout, n=9 if rout < 15 else 13, inner=0.7, fill=SPOT, sw=2.2), scribble(sk, rout * 1.0, rout * 0.5, color=PAPER, sw=1.6)], f"translate({x + 32} {92 - rout * 0.4})"))
-        sk.add(arrow(x - 32, 46 + rin, x - 26, 108, x - 12, 136, sw=2))
-        sk.add(arrow(x + 8, 136, x + 22, 118, x + 28, 94 + rout * 0.6, sw=2, color=INK))
-        sk.add(g(bust(sk, hair=hair, shirt=shirt, depth=80, glasses=(i == 1), moustache=False, mouth="line" if i == 1 else "smile"), f"translate({x} 196) scale(1.3)"))
-    # the ground they stand on, a ruled table edge
-    sk.add(rect(5, 262, 390, 34, fill=PAPER, sw=2.6))
-    sk.add(hatch_strip(sk, 8, 266, 392, 266, depth=7, side=1, slant=40))
-    sk.edges = frame_edges(sk)
+    attenuators less, copycats the same."""
+    sk = Sketch(90, "Three people pass on an angry message. The first gets a small one and shouts out a huge one; the second gets a big one and lets out a small one; the third repeats it at the same size.")
+    with panel(sk, 14, avoid=[(10, 10, 380, 280)]):
+        cols = [
+            # x, received (x, y, r, marks), sent (x, y, r, marks), who
+            (66, (30, 128, 14, "@"), (88, 60, 43, "@/#!"), dict(hair="crop", top="black", brow="cross", mouth="shout", face="square")),
+            (198, (172, 68, 32, "@/!"), (238, 122, 14, "@"), dict(hair="bun", top="saree", nose="long", mouth="smile")),
+            (330, (290, 82, 23, "@/"), (357, 82, 23, "@/"), dict(hair="curly", top="stripe", face="soft", nose="round", mouth="flat")),
+        ]
+        for x, (rx, ry, rr, rm), (ox, oy, r, m), who in cols:
+            with sk.at(rx, ry):
+                burst(sk, rr, n=8 if rr < 16 else 11, fill=PAPER, lw=2.4, squash=0.92, inner=0.72)
+                swear(sk, rr * (0.8 if len(rm) == 1 else 1.02), rm, w=1.7 + rr * 0.026)
+            with sk.at(ox, oy):
+                burst(sk, r, n=8 if r < 16 else 13 if r > 40 else 11, lw=2.8, squash=0.92, inner=0.72)
+                swear(sk, r * (0.8 if len(m) == 1 else 1.02 if len(m) < 4 else 1.2), m, PAPER, w=1.9 + r * 0.035)
+            with sk.at(x, 206, s=1.24, lw=1.1):
+                person(sk, arm="down", hem=100, **who)
+        # in at the ear, out at the mouth
+        arrow(sk, "M22 146 C18 164 22 180 34 192", 2.6)
+        arrow(sk, "M160 102 C150 130 152 166 167 192", 2.6)
+        arrow(sk, "M282 110 C274 136 281 172 298 194", 2.6)
+        arrow(sk, "M98 204 C116 190 120 146 108 108", 2.6)
+        arrow(sk, "M230 206 C247 190 250 162 243 141", 2.6)
+        arrow(sk, "M362 208 C380 190 380 142 367 111", 2.6)
     return sk
 
 
@@ -521,9 +510,13 @@ SCENES = {
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     only = sys.argv[1:]
+    unknown = [n for n in only if n not in SCENES]
+    if unknown:
+        sys.exit(f"no such drawing: {', '.join(unknown)}. Known: {', '.join(SCENES)}")
     for name, fn in SCENES.items():
         if only and name not in only:
             continue
+        svg = fn().svg()
         with open(os.path.join(OUT, f"{name}.svg"), "w") as fh:
-            fh.write(fn().svg())
-        print("wrote", name)
+            fh.write(svg)
+        print(f"wrote {name} ({len(svg) // 1024} KB)")
