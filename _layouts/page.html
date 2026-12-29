@@ -5,14 +5,28 @@ layout: default
         <div class="post">
 
           <header class="post-header">
-            <h1 class="post-title">{{ page.title }}</h1>
-            {%- comment -%} The description is also the page's meta description, so highlights are marked only here. {%- endcomment -%}
+            <h1 class="post-title">{{ page.title }}
+              {%- if page.title_drawing %} <img class="title-drawing" src="{{ page.title_drawing | prepend: '/assets/img/pages/' | relative_url }}" alt="">{% endif -%}
+            </h1>
+            {%- comment -%} The description is also the page's meta description, so it stays plain text in the front
+            matter; `links` and `highlights` name the phrases that become links and highlighted words here. {%- endcomment -%}
             {%- assign description = page.description -%}
+            {%- for link in page.links -%}
+              {%- capture linked -%}<a href="{{ link.url }}" title="{{ link.paper }}">{{ link.phrase }}</a>{%- endcapture -%}
+              {%- assign description = description | replace: link.phrase, linked -%}
+            {%- endfor -%}
             {%- for phrase in page.highlights -%}
               {%- capture marked -%}<mark>{{ phrase }}</mark>{%- endcapture -%}
               {%- assign description = description | replace: phrase, marked -%}
             {%- endfor %}
+            {% if page.illustration -%}
+            <div class="post-intro">
+              <p class="post-description">{{ description }}</p>
+              <img class="illustration" src="{{ page.illustration | prepend: '/assets/img/pages/' | relative_url }}" alt="{{ page.illustration_alt }}">
+            </div>
+            {%- else -%}
             <p class="post-description">{{ description }}</p>
+            {%- endif %}
           </header>
 
           <article>

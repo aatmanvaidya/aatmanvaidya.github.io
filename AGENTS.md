@@ -179,6 +179,7 @@ Every paper on `/research/` has a drawing, and every press item has an icon. The
 | [`_sketches/props.py`](_sketches/props.py) | The things: panel, cards, bubbles, writing, robots, phones, books, arrows, … |
 | [`_sketches/paper_sketches.py`](_sketches/paper_sketches.py) | One function per paper → `assets/img/publication_preview/*.svg` |
 | [`_sketches/press_icons.py`](_sketches/press_icons.py) | One function per press item → `assets/img/press/*.svg` |
+| [`_sketches/page_sketches.py`](_sketches/page_sketches.py) | The drawing beside a page's description (`/research/`), with no panel, and the small icon beside its title → `assets/img/pages/*.svg` |
 | [`_sketches/cat.py`](_sketches/cat.py) | A sleeping cat, not on the site for now ([4.7](#47-the-sleeping-cat-not-on-the-site)) |
 
 `_sketches/` starts with `_`, so Jekyll never publishes it. Only the SVGs it writes are served.
@@ -504,7 +505,7 @@ bundle exec jekyll serve --port 8080 --host 0.0.0.0 --livereload
 | `_config.yml` | Site settings: name, social links, `max_width: 900px`, jekyll-scholar config (`scholar:`), and `portfolio_url` (the **work samples ↗** navbar tab after **cv**, which opens the [research portfolio](https://aatmanvaidya.github.io/research-portfolio/) in a new tab; delete the line to hide the tab). |
 | `_includes/header.html` | The navbar. Pages with `nav: true` become tabs in `nav_order`; **cv** (`enable_cv`) and **work samples** (`portfolio_url`) are added after them. The tab is not called "portfolio" on purpose: this whole site is the portfolio. |
 | `_pages/about.md` | Home page (`/`): bio, research themes with hand-written paper lists, news. Layout `_layouts/about.html`. |
-| `_pages/publications.md` | `/research/`: loops over `ongoing` then `published` and renders the bib. |
+| `_pages/publications.md` | `/research/`: loops over `ongoing` then `published` and renders the bib. Its front matter holds the description, and the phrases in it to highlight (`highlights`) or link to a key paper (`links`), plus the drawings (`title_drawing`, `illustration`); `_layouts/page.html` puts them together. |
 | `_pages/press.md` | `/press/`: loops over `_data/press.yml`. |
 | `_bibliography/papers.bib` | All papers. |
 | `_layouts/bib.html` | How one paper renders: drawing column (`col-sm-3`), venue badge, title, authors, award, venue, buttons, abstract. |

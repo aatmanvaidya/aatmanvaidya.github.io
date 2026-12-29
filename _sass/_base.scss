@@ -664,6 +664,38 @@ footer.sticky-bottom {
   .post-description { font-size: 1.05rem; margin-bottom: 1.25rem; }
 }
 
+// A small icon to the right of a page's title, as big as a press icon. The negative margins keep it
+// from making the title's line taller.
+.post-title .title-drawing {
+  width: 3.25rem;
+  margin: -0.75rem 0 -0.5rem 0.35rem;
+  vertical-align: middle;
+}
+
+// A page's description with a drawing beside it, and links to key papers in it (_layouts/page.html)
+.post-intro {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 0.5rem;
+  .post-description { flex: 1; }
+  .post-description a {
+    color: var(--global-link-color);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--global-link-color) 40%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    &:hover { text-decoration-color: var(--global-link-color); }
+    mark { text-decoration: inherit; }
+  }
+  .illustration { flex: none; width: 270px; }
+  @media (max-width: 767.98px) {
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 1.5rem;
+  }
+}
+
 .publications {
   margin-top: 1.25rem;
   font-size: 0.9rem;
