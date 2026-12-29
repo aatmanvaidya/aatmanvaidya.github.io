@@ -69,6 +69,20 @@ article p, article li {
   }
 }
 
+// An institution's logo in front of its name on the about page. It is a background in the left padding,
+// so it can never be split from the first word at the end of a line. Files: assets/img/logos/.
+// --logo-w evens out the visual weight: wide or fine-lined marks get more, solid ones less.
+// --logo-pad is --logo-w and a gap of 0.3em (not a calc(): the minifier drops the spaces round "+").
+.org {
+  padding: 0.25em 0 0.25em var(--logo-pad);
+  background: no-repeat left center / var(--logo-w) auto;
+}
+.org-tuebingen { --logo-w: 0.8em; --logo-pad: 1.1em; background-image: url("../img/logos/tuebingen.svg"); }
+.org-mpi { --logo-w: 1.45em; --logo-pad: 1.75em; background-image: url("../img/logos/mpi.svg"); }
+.org-rutgers { --logo-w: 1em; --logo-pad: 1.3em; background-image: url("../img/logos/rutgers.png"); }
+.org-aalto { --logo-w: 1.25em; --logo-pad: 1.55em; background-image: url("../img/logos/aalto.svg"); }
+.org-tattle { --logo-w: 1.15em; --logo-pad: 1.45em; background-image: url("../img/logos/tattle.png"); }
+
 // Research themes on the about page: collapsible, like angelina-wang.infosci.cornell.edu
 .research-theme {
   margin-bottom: 0.9rem;

@@ -99,6 +99,7 @@ The fields:
 | `html` | optional | The **WEB** button (publisher or anthology page). |
 | `abstract` | optional | Shows the **ABSTRACT** toggle. |
 | `award` | optional | Pink award pill with a trophy. |
+| `data_story` | optional | The **DATA STORY** button: full URL of the paper's page on the [research portfolio](https://aatmanvaidya.github.io/research-portfolio/). Leave it out if there is none. |
 | `dataset`, `website`, `code`, `slides`, `poster`, `arxiv`, `supp`, `blog` | optional | More buttons. A relative value is looked up in `assets/pdf/` the same way as `pdf`; a URL is used as is. |
 | `publisher` | optional | A `@string` key at the top of the file (`aaai`, `acm`, `arxiv`, `acl`, `icwsm`). |
 

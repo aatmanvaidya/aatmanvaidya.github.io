@@ -2,7 +2,15 @@
 layout: page
 permalink: /research/
 title: research
-description: List of published and ongoing research work
+description: >-
+  I study how algorithmic systems shape people's everyday experiences and how their design decisions
+  can produce or amplify harm. My work combines large-scale empirical audits, analysis of real-world
+  user interactions, and community-informed research on online platforms and AI chatbots to inform
+  safer, more accountable systems.
+highlights: # phrases of the description shown as highlighted words
+  - algorithmic systems
+  - large-scale empirical audits
+  - online platforms and AI chatbots
 years: [2022]
 type: [ongoing, published]
 # type: [published]
@@ -13,8 +21,6 @@ nav_order: 1
 
 <!-- _pages/publications.md -->
 <div class="publications">
-  <!-- add research info - a bit about your intrests. -->
-
 {%- for y in page.type %}
   <h2 class="year">{{y}}</h2>
   {% bibliography -f papers -q @*[metatype={{y}}]* %}

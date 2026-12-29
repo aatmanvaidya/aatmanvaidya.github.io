@@ -158,6 +158,9 @@
             <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
             {%- endif %}
           {%- endif %}
+          {%- if entry.data_story %}
+            <a href="{{ entry.data_story }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Data story</a>
+          {%- endif %}
           {%- if entry.dataset %}
             {% if entry.dataset contains '://' -%}
             <a href="{{ entry.dataset }}" class="btn btn-sm z-depth-0" role="button">Dataset</a>

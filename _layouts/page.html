@@ -6,7 +6,13 @@ layout: default
 
           <header class="post-header">
             <h1 class="post-title">{{ page.title }}</h1>
-            <p class="post-description">{{ page.description }}</p>
+            {%- comment -%} The description is also the page's meta description, so highlights are marked only here. {%- endcomment -%}
+            {%- assign description = page.description -%}
+            {%- for phrase in page.highlights -%}
+              {%- capture marked -%}<mark>{{ phrase }}</mark>{%- endcapture -%}
+              {%- assign description = description | replace: phrase, marked -%}
+            {%- endfor %}
+            <p class="post-description">{{ description }}</p>
           </header>
 
           <article>
